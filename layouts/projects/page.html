@@ -1,0 +1,72 @@
+{{ define "main" }}
+{{ $p := . }}
+<article>
+  <header class="wrap section-t">
+    {{ with .GetTerms "categories" }}<p class="eyebrow flex-wrap">{{ range $i, $t := . }}{{ if $i }} · {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.Title }}</a>{{ end }}</p>{{ end }}
+    <h1 class="h-xl rise mt-4">{{ .Title }}</h1>
+  </header>
+  {{ with .Params.cover }}<div class="wrap mt-10">{{ partial "image.html" (dict "page" $p "src" . "alt" $p.Title "class" "max-h-[80vh] w-full rounded-lg object-cover" "loading" "eager") }}</div>{{ end }}
+
+  <div class="wrap section grid gap-12 lg:grid-cols-[18rem_1fr]">
+    <aside class="self-start lg:sticky lg:top-28">
+      <dl class="divide-y divide-ink/15 border-y border-ink/15 text-sm">
+        {{ range slice (slice "Client" .Params.client) (slice "Location" .Params.location) (slice "Year" .Params.year) (slice "Area" .Params.area) (slice "Services" (delimit (.Params.services | default slice) ", ")) }}
+          {{ if index . 1 }}<div class="flex justify-between gap-4 py-3"><dt class="text-ink/60">{{ index . 0 }}</dt><dd class="text-right font-semibold">{{ index . 1 }}</dd></div>{{ end }}
+        {{ end }}
+      </dl>
+      {{ with hugo.Data.studio.whatsapp }}
+        <a class="btn mt-6 w-full bg-red text-ink brand-btn brand-whatsapp" target="_blank" rel="noopener" href="https://wa.me/{{ . }}?text={{ printf "Hello, I would like to discuss a project like %s: %s" $p.Title $p.Permalink | urlquery }}">{{ partial "icon.html" "whatsapp-logo" }} Ask about a similar project</a>
+      {{ end }}
+    </aside>
+    <div>
+      <div class="article">{{ .Content }}</div>
+      {{ with .GetTerms "tags" }}<ul class="mt-8 flex flex-wrap gap-2">{{ range . }}<li><a class="rounded-full bg-stone px-4 py-1.5 text-sm" href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>{{ end }}
+      <div class="mt-10">{{ partial "share.html" . }}</div>
+    </div>
+  </div>
+
+  {{ with .Params.gallery }}
+    <section class="wrap section-b"><h2 class="h-lg mb-12">Gallery</h2>
+      <div class="grid gap-4 md:grid-cols-2">{{ range $i, $src := . }}<div class="{{ if eq (mod $i 3) 0 }}md:col-span-2{{ end }}">{{ partial "zoomable.html" (dict "page" $p "src" $src "alt" (printf "%s, image %d" $p.Title (add $i 1)) "class" "aspect-[3/2] w-full object-cover") }}</div>{{ end }}</div>
+    </section>
+  {{ end }}
+
+  {{ if and .Params.before .Params.after }}
+    <section class="wrap section-b"><h2 class="h-lg mb-12">Before and after</h2>
+      <div class="relative overflow-hidden rounded-lg [--pos:50%]" data-compare>
+        {{ partial "image.html" (dict "page" $p "src" .Params.after "alt" "After" "class" "aspect-[3/2] w-full object-cover") }}
+        <div class="absolute inset-0 [clip-path:inset(0_calc(100%-var(--pos))_0_0)]">{{ partial "image.html" (dict "page" $p "src" .Params.before "alt" "Before" "class" "h-full w-full object-cover") }}</div>
+        <span class="pointer-events-none absolute inset-y-0 left-[var(--pos)] w-0.5 bg-paper"></span>
+        <span class="absolute left-3 top-3 rounded-full bg-ink px-3 py-1 text-xs text-paper">Before</span><span class="absolute right-3 top-3 rounded-full bg-ink px-3 py-1 text-xs text-paper">After</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Reveal before or after" class="absolute inset-x-0 bottom-4 mx-auto w-2/3 accent-magenta">
+      </div>
+    </section>
+  {{ end }}
+
+  {{ with .Params.drawings }}
+    <section class="wrap section-b"><h2 class="h-lg mb-12">Drawings and plans</h2>
+      <div class="grid gap-4 md:grid-cols-2">{{ range . }}{{ partial "zoomable.html" (dict "page" $p "src" . "alt" "Drawing" "class" "h-auto w-full") }}{{ end }}</div>
+    </section>
+  {{ end }}
+
+  {{ with .Params.video }}
+    {{ $id := replaceRE `^.*(?:v=|youtu\.be/|embed/)([\w-]+).*$` "$1" . }}
+    <section class="wrap section-b"><h2 class="h-lg mb-12">Walkthrough</h2>
+      <iframe class="aspect-video w-full rounded-lg bg-stone" src="https://www.youtube-nocookie.com/embed/{{ $id }}" title="{{ $p.Title }} walkthrough" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+    </section>
+  {{ end }}
+
+  {{ with .Params.quote }}
+    <figure class="bg-ink section text-center text-paper"><div class="wrap"><span class="inline-block text-5xl text-red">{{ partial "icon.html" "quotes" }}</span><blockquote class="mx-auto mt-6 max-w-3xl text-2xl md:text-3xl">{{ . }}</blockquote><figcaption class="mt-6 text-sm text-muted">{{ $p.Params.quote_name }}</figcaption></div></figure>
+  {{ end }}
+
+  {{ $related := first 2 (where (where site.RegularPages "Section" "projects") "RelPermalink" "ne" .RelPermalink) }}
+  {{ with .Params.categories }}{{ with first 2 (where (where (where site.RegularPages "Section" "projects") "RelPermalink" "ne" $p.RelPermalink) "Params.categories" "intersect" .) }}{{ $related = . }}{{ end }}{{ end }}
+  <section class="wrap section"><h2 class="h-lg mb-12">More projects</h2><div class="grid gap-x-6 gap-y-12 md:grid-cols-2">{{ range $related }}{{ partial "card.html" . }}{{ end }}</div></section>
+</article>
+{{ partial "pager.html" . }}
+<dialog data-lightbox class="m-auto max-h-[95vh] max-w-[95vw] bg-transparent backdrop:bg-ink/90">
+  <form method="dialog"><button aria-label="Close" class="fixed right-4 top-4 flex size-11 items-center justify-center rounded-full bg-paper text-ink">{{ partial "icon.html" "x" }}</button></form>
+  <img alt="" class="max-h-[95vh] max-w-full">
+</dialog>
+{{ end }}

@@ -1,0 +1,9 @@
+<a href="{{ .RelPermalink }}" class="group block" data-reveal data-card>
+  <div class="zoom">{{ partial "image.html" (dict "page" . "src" .Params.cover "alt" .Title "sizes" "(min-width: 768px) 50vw, 100vw" "class" "aspect-[4/3] w-full object-cover") }}</div>
+  <div class="mt-4 flex items-start justify-between gap-4">
+    <div>
+      <h3 class="h-md">{{ .Title }}</h3>
+      <p class="mt-1 text-sm text-ink/65">{{ delimit (.Params.categories | default slice) ", " }}</p>
+    </div>
+  </div>
+</a>

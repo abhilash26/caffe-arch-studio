@@ -1,0 +1,28 @@
+<section id="contact" class="wrap grid gap-4 py-10 md:grid-cols-[14rem_1fr]">
+  <h2 class="display flex items-center justify-center bg-ink/85 p-4 text-center" style="font-size:4rem">Let's create together</h2>
+  <form name="contact" method="post" action="{{ "thanks/" | relURL }}" data-netlify="true" netlify-honeypot="company" class="grid content-start gap-3 sm:grid-cols-2">
+    <input type="hidden" name="form-name" value="contact">
+    <p hidden><label>Leave empty <input name="company"></label></p>
+    <input class="field" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+    <input class="field" name="email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required>
+    <input class="field" name="phone" type="tel" placeholder="Phone number" aria-label="Phone number" autocomplete="tel">
+    <input class="field" name="subject" placeholder="Subject" aria-label="Subject">
+    <textarea class="field sm:col-span-2" name="message" rows="3" placeholder="Message" aria-label="Message"></textarea>
+    <label class="text-xs sm:col-span-2"><input type="checkbox" name="consent" required> I am bound by the terms and I accept the <a class="underline" href="{{ "privacy/" | relURL }}">Privacy Policy</a>.</label>
+    <div class="flex flex-wrap gap-3 sm:col-span-2">
+      <button class="border border-ink bg-red px-6 py-2 text-sm">Send message</button>
+      <button type="button" class="border border-ink px-6 py-2 text-sm" data-whatsapp="{{ hugo.Data.studio.whatsapp }}">Send on WhatsApp</button>
+    </div>
+  </form>
+</section>
+<script>
+  document.querySelector('[data-whatsapp]').addEventListener('click', function () {
+    var form = this.form;
+    if (!form.reportValidity()) return;
+    var d = new FormData(form);
+    var text = ['name', 'email', 'phone', 'subject', 'message']
+      .filter(function (k) { return d.get(k); })
+      .map(function (k) { return k + ': ' + d.get(k); }).join('\n');
+    window.open('https://wa.me/' + this.dataset.whatsapp + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  });
+</script>

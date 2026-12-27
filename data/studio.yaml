@@ -1,0 +1,27 @@
+address: '3, Building No 27,
+
+  Sector E, Aliganj,
+
+  Lucknow 226024'
+phones:
+- +91 895 318 3307
+- +91 983 984 1888
+email: info@caffearch.com
+whatsapp: '918953183307'
+social:
+- name: Facebook
+  icon: facebook-logo
+  url: '#'
+- name: X
+  icon: x-logo
+  url: '#'
+- name: Instagram
+  icon: instagram-logo
+  url: '#'
+- name: LinkedIn
+  icon: linkedin-logo
+  url: '#'
+- name: Pinterest
+  icon: pinterest-logo
+  url: '#'
+disclaimer: This website is intended for the dissemination of information on the practice and its work purely for academic and information purposes aimed at discourse on design, architecture and interior. Any inquiries may be forwarded to the email address as mentioned on the contact page. No parts of this website may be reproduced, stored in a retrieval system or transmitted, in any form or by any means, electronic, mechanical, photocopying, recording or otherwise, without the written permission of the owner of the copyright.

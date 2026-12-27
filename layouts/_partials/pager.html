@@ -1,0 +1,5 @@
+{{ $all := where site.RegularPages "Section" .Section }}
+<nav class="wrap flex justify-between gap-6 border-t border-ink/15 py-8" aria-label="Previous and next">
+  <div>{{ with $all.Next . }}<a class="link" href="{{ .RelPermalink }}">{{ partial "icon.html" "caret-left" }}{{ .Title }}</a>{{ end }}</div>
+  <div class="text-right">{{ with $all.Prev . }}<a class="link" href="{{ .RelPermalink }}">{{ .Title }}{{ partial "icon.html" "caret-right" }}</a>{{ end }}</div>
+</nav>

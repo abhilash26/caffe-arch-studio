@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{ $p := . }}
+<div class="fixed inset-x-0 top-18 z-20 h-1" aria-hidden="true"><div class="h-full w-0 bg-magenta" data-progress></div></div>
+<article data-article>
+  <header class="mx-auto max-w-3xl px-5 section-t text-center">
+    {{ with .Params.label }}<p class="eyebrow justify-center">{{ . }}</p>{{ end }}
+    <h1 class="h-lg rise mt-6">{{ .Title }}</h1>
+    <p class="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-ink/65">
+      {{ with .Params.author }}<span>By {{ . }}</span>{{ end }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+      <span class="flex items-center gap-1">{{ partial "icon.html" "clock" }}{{ .ReadingTime }} min read</span>
+    </p>
+  </header>
+  {{ with .Params.cover }}<div class="mx-auto mt-10 max-w-5xl px-5">{{ partial "image.html" (dict "page" $p "src" . "alt" $p.Title "class" "max-h-[70vh] w-full rounded-lg object-cover" "loading" "eager") }}</div>{{ end }}
+  <div class="mx-auto max-w-2xl px-5 section">
+    {{ if gt (len .Fragments.Headings) 0 }}{{ if gt (len .Fragments.Identifiers) 2 }}
+      <details class="accordion mb-10 rounded-lg bg-stone p-5"><summary class="cursor-pointer font-semibold">In this article</summary><div class="toc mt-3 text-sm">{{ .TableOfContents }}</div></details>
+    {{ end }}{{ end }}
+    <div class="article">{{ .Content }}</div>
+    {{ with .GetTerms "tags" }}<ul class="mt-10 flex flex-wrap gap-2">{{ range . }}<li><a class="rounded-full bg-stone px-4 py-1.5 text-sm" href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>{{ end }}
+    <div class="mt-10 border-t border-ink/15 pt-8">{{ partial "share.html" . }}</div>
+    {{ with .Params.author }}
+      <div class="mt-8 rounded-lg bg-stone p-6"><p class="font-semibold">{{ . }}</p><p class="mt-1 text-sm text-ink/70">Architect at Caffe Arch Design Studio.</p><a class="link mt-3" href="{{ "about/" | relURL }}">About us {{ partial "icon.html" "arrow-right" }}</a></div>
+    {{ end }}
+  </div>
+  <section class="wrap section-b"><h2 class="h-lg mb-12">Keep reading</h2>
+    <div class="grid gap-x-6 gap-y-12 md:grid-cols-3">{{ range first 3 (where (where site.RegularPages "Section" "blog") "RelPermalink" "ne" .RelPermalink) }}{{ partial "post-card.html" . }}{{ end }}</div>
+  </section>
+</article>
+{{ partial "pager.html" . }}
+{{ end }}

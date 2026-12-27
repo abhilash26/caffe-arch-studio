@@ -1,0 +1,8 @@
+{{ define "main" }}
+<div class="wrap section">
+  <p class="eyebrow">{{ .Data.Singular | title }}</p>
+  <h1 class="h-xl rise mt-4">{{ .Title }}</h1>
+  {{ with where .Pages "Section" "projects" }}<div class="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-2">{{ range . }}{{ partial "card.html" . }}{{ end }}</div>{{ end }}
+  {{ with where .Pages "Section" "blog" }}<div class="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-3">{{ range . }}{{ partial "post-card.html" . }}{{ end }}</div>{{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,5 @@
+<a href="{{ .RelPermalink }}" class="group block" data-reveal data-card>
+  {{ with .Params.cover }}<div class="zoom">{{ partial "image.html" (dict "page" $ "src" . "alt" "" "sizes" "(min-width: 768px) 33vw, 100vw" "class" "aspect-[4/5] w-full object-cover") }}</div>{{ else }}<div class="flex aspect-[4/5] items-center justify-center rounded-lg bg-stone text-sm text-ink/60">Image to come</div>{{ end }}
+  <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-magenta">{{ .Params.label }}</p>
+  <h3 class="h-md mt-2 group-hover:underline underline-offset-4">{{ .Title }}</h3>
+</a>

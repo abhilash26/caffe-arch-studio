@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} | {{ site.Title }}</title>
+  {{ with or .Description .Summary }}<meta name="description" content="{{ . | plainify | truncate 160 }}">{{ end }}
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  {{ with .Params.cover }}{{ with $.Resources.Get . }}<meta property="og:image" content="{{ .Permalink }}"><meta name="twitter:card" content="summary_large_image">{{ end }}{{ end }}
+  <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js')</script>
+  {{ with (templates.Defer (dict "key" "global")) }}{{ partial "css.html" . }}{{ end }}
+  {{ with resources.Get "js/main.js" | js.Build (dict "minify" true) | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}
+</head>
+<body id="top" class="bg-paper font-sans text-ink antialiased">
+  {{ partial "header.html" . }}
+  <main>{{ block "main" . }}{{ end }}</main>
+  {{ partial "footer.html" . }}
+  <svg width="0" height="0" class="absolute" aria-hidden="true"><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".25" stop-color="#fa7e1e"/><stop offset=".5" stop-color="#d62976"/><stop offset=".75" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></svg>
+  <a href="#top" data-to-top hidden aria-label="Back to top" class="to-top fixed bottom-5 right-5 z-30 flex size-12 items-center justify-center rounded-full text-lg text-paper shadow-lg ring-1 ring-muted/50 [&[hidden]]:hidden">{{ partial "icon.html" "arrow-up" }}</a>
+</body>
+</html>

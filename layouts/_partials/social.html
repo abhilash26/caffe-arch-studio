@@ -1,0 +1,5 @@
+<ul class="-mx-2 flex flex-wrap gap-1">
+  {{ range hugo.Data.studio.social }}
+    <li><a href="{{ .url }}" aria-label="{{ .name }}" class="social social-{{ .name | urlize }}">{{ partial "icon.html" (printf "%s-fill" .icon) }}</a></li>
+  {{ end }}
+</ul>

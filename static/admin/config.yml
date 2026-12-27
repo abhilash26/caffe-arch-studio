@@ -1,0 +1,328 @@
+backend:
+  name: github
+  repo: YOUR-USER/caffearch
+  branch: main
+media_folder: static/uploads
+public_folder: /uploads
+collections:
+- name: projects
+  label: Projects
+  label_singular: Project
+  folder: content/projects
+  create: true
+  path: '{{slug}}/index'
+  media_folder: ''
+  public_folder: ''
+  fields:
+  - name: title
+    label: Title
+    widget: string
+  - name: date
+    label: Date
+    widget: datetime
+  - name: categories
+    label: Categories
+    widget: select
+    multiple: true
+    options:
+    - Architecture
+    - Commercial Design
+    - Residential Design
+    - Landscape Design
+    - Hospitality
+    - Office Design
+    - Institutional
+    - Interior Design
+    - Branding
+    - Furniture Design
+    - Digital Design
+  - name: tags
+    label: Tags
+    widget: list
+    required: false
+  - name: cover
+    label: Cover image
+    widget: image
+  - name: gallery
+    label: Gallery
+    widget: image
+    multiple: true
+    required: false
+  - name: description
+    label: SEO description
+    widget: text
+    required: false
+  - name: client
+    label: Client
+    widget: string
+    required: false
+  - name: location
+    label: Location
+    widget: string
+    required: false
+  - name: year
+    label: Year
+    widget: string
+    required: false
+  - name: area
+    label: Area
+    widget: string
+    required: false
+  - name: services
+    label: Services
+    widget: list
+    required: false
+  - name: before
+    label: Before image
+    widget: image
+    required: false
+  - name: after
+    label: After image
+    widget: image
+    required: false
+  - name: drawings
+    label: Drawings and plans
+    widget: image
+    required: false
+    multiple: true
+  - name: video
+    label: YouTube link
+    widget: string
+    required: false
+  - name: quote
+    label: Client quote
+    widget: text
+    required: false
+  - name: quote_name
+    label: Quote by
+    widget: string
+    required: false
+  - name: draft
+    label: Draft (hidden from the live site)
+    widget: boolean
+    required: false
+    default: false
+  - name: body
+    label: Text
+    widget: markdown
+- name: blog
+  label: Blog posts
+  label_singular: Post
+  folder: content/blog
+  create: true
+  path: '{{slug}}/index'
+  media_folder: ''
+  public_folder: ''
+  fields:
+  - name: title
+    label: Title
+    widget: string
+  - name: date
+    label: Date
+    widget: datetime
+  - name: label
+    label: Card label
+    widget: string
+    required: false
+  - name: cover
+    label: Cover image
+    widget: image
+    required: false
+  - name: description
+    label: SEO description
+    widget: text
+    required: false
+  - name: author
+    label: Author
+    widget: string
+    required: false
+  - name: tags
+    label: Tags
+    widget: list
+    required: false
+  - name: draft
+    label: Draft (hidden from the live site)
+    widget: boolean
+    required: false
+    default: false
+  - name: body
+    label: Text
+    widget: markdown
+- name: pages
+  label: Pages
+  files:
+  - name: home
+    label: Home page
+    file: content/_index.md
+    media_folder: home
+    public_folder: home
+    fields:
+    - name: title
+      label: Page title
+      widget: string
+    - name: description
+      label: SEO description
+      widget: text
+    - name: hero
+      label: Hero
+      widget: object
+      fields:
+      - name: image
+        label: Image
+        widget: image
+      - name: alt
+        label: Image description
+        widget: string
+    - name: years
+      label: Years of experience
+      widget: number
+      value_type: int
+    - name: headline
+      label: Headline
+      widget: string
+    - name: tagline
+      label: Tagline
+      widget: string
+    - name: intro
+      label: Introduction
+      widget: markdown
+    - name: founder
+      label: Founder
+      widget: object
+      fields:
+      - name: name
+        label: Name
+        widget: string
+      - name: image
+        label: Photo
+        widget: image
+      - name: bio
+        label: Bio
+        widget: markdown
+      - name: specialities
+        label: Specialities
+        widget: text
+    - name: approach
+      label: Approach
+      widget: object
+      fields:
+      - name: heading
+        label: Heading
+        widget: string
+      - name: lead
+        label: Lead sentence
+        widget: text
+      - name: pillars
+        label: Three points
+        widget: list
+        fields:
+        - name: icon
+          label: Icon file name
+          widget: string
+        - name: title
+          label: Title
+          widget: string
+        - name: text
+          label: Text
+          widget: text
+      - name: more
+        label: Full text (behind Read more)
+        widget: markdown
+    - name: stats
+      label: Counters
+      widget: list
+      fields:
+      - name: value
+        label: Number
+        widget: string
+      - name: label
+        label: Label
+        widget: string
+      - name: icon
+        label: Icon file name
+        widget: string
+    - name: tiles
+      label: Category tiles
+      widget: list
+      fields:
+      - name: title
+        label: Category
+        widget: string
+      - name: image
+        label: Image
+        widget: image
+    - name: process
+      label: Process steps
+      widget: list
+      fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+    - name: services
+      label: Services
+      widget: list
+      fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: image
+        label: Image
+        widget: image
+    - name: testimonials
+      label: Testimonials
+      widget: list
+      required: false
+      fields:
+      - name: quote
+        label: Quote
+        widget: text
+      - name: name
+        label: Name
+        widget: string
+  - name: about
+    label: About
+    file: content/about/index.md
+    media_folder: ''
+    public_folder: ''
+    fields:
+    - name: title
+      label: Title
+      widget: string
+    - name: body
+      label: Text
+      widget: markdown
+  - name: studio
+    label: Contact and social links
+    file: data/studio.yaml
+    fields:
+    - name: address
+      label: Address
+      widget: text
+    - name: phones
+      label: Phones
+      widget: list
+    - name: email
+      label: Email
+      widget: string
+    - name: whatsapp
+      label: WhatsApp number (digits only, with country code)
+      widget: string
+    - name: social
+      label: Social links
+      widget: list
+      fields:
+      - name: name
+        label: Name
+        widget: string
+      - name: icon
+        label: Icon (Phosphor file name)
+        widget: string
+      - name: url
+        label: Link
+        widget: string
+    - name: disclaimer
+      label: Footer disclaimer
+      widget: text
