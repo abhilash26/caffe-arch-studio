@@ -1,26 +1,122 @@
 {{ define "main" }}
-{{ $page := . }}
-{{ $h := site.Home }}
-{{ $paras := split $h.Params.intro "\n\n" }}
-<section class="wrap section">
-  <p class="eyebrow">{{ $h.Params.tagline }}</p>
-  <h1 class="h-xl rise mt-4">{{ .Title }}</h1>
-  <div class="mt-10 grid items-start gap-10 lg:grid-cols-[1.4fr_1fr]">
-    <div class="text-xl leading-relaxed md:text-2xl" data-reveal>{{ index $paras 0 | $h.RenderString }}</div>
-    <div class="zoom" data-reveal><div class="bg-ink p-6">{{ with $h.Resources.Get $h.Params.hero.image }}{{ if eq .MediaType.SubType "svg" }}{{ .Content | safeHTML }}{{ else }}<img src="{{ .RelPermalink }}" alt="{{ $h.Params.hero.alt }}" class="w-full">{{ end }}{{ end }}</div></div>
+{{ $p := . }}
+{{ $s := hugo.Data.studio }}
+{{ $f := .Params.founder }}
+{{ $romans := slice "I" "II" "III" "IV" "V" }}
+
+{{/* Hero: type-led, on a drafting grid. No photo, so the page reads differently from the home page. */}}
+<section class="relative isolate overflow-hidden">
+  <div class="absolute inset-0 -z-10 bg-[linear-gradient(rgb(0_2_1/.07)_1px,transparent_1px),linear-gradient(90deg,rgb(0_2_1/.07)_1px,transparent_1px)] bg-[length:2.5rem_2.5rem] [mask-image:linear-gradient(to_bottom,black_30%,transparent_92%)]" aria-hidden="true"></div>
+  <div class="wrap pb-16 pt-16 md:pb-24 md:pt-28">
+    <p class="eyebrow rise">{{ .Params.eyebrow }}</p>
+    <h1 class="h-xl rise mt-6 max-w-5xl [animation-delay:.1s]">{{ .Params.headline }}</h1>
+    <div class="mt-14 grid gap-10 border-t border-ink pt-10 md:grid-cols-[1.3fr_1fr] md:items-end">
+      <p class="lead max-w-2xl text-ink/85" data-reveal>{{ .Params.lede }}</p>
+      <div class="flex flex-wrap gap-3 md:justify-end" data-reveal>
+        <a class="btn btn-red" href="#contact">Start a project {{ partial "icon.html" "arrow-right" }}</a>
+        <a class="btn btn-line" href="{{ "projects/" | relURL }}">See our projects</a>
+      </div>
+    </div>
   </div>
-  {{ $heads := slice (dict "t" "Our philosophy" "i" "leaf") (dict "t" "What we offer" "i" "buildings") (dict "t" "How we work" "i" "handshake") }}
-  <ul class="mt-16 grid gap-4 md:grid-cols-3">
-    {{ range $i, $text := after 1 $paras }}
-      {{ $head := index $heads (mod $i 3) }}
-      <li class="rounded-lg border border-ink/15 p-7" data-reveal><span class="fold-icon">{{ partial "icon.html" $head.i }}</span><h2 class="h-md mt-6">{{ $head.t }}</h2><div class="mt-3 leading-relaxed text-ink/70">{{ $text | $h.RenderString }}</div></li>
-    {{ end }}
-  </ul>
-  {{ with .Content }}<div class="article mt-12 max-w-2xl">{{ . }}</div>{{ end }}
 </section>
-{{ partial "home/stats.html" $h }}
-{{ partial "home/founder.html" $h }}
-{{ partial "home/approach.html" $h }}
-<div class="bg-blush">{{ partial "home/process.html" $h }}</div>
-{{ partial "home/spaces.html" $h }}
+
+{{/* Story: long-form prose in a narrow column, beside a sticky label. */}}
+{{ with .Content }}
+<section class="wrap section-b grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+  <div class="lg:sticky lg:top-28 lg:self-start" data-reveal>
+    <p class="eyebrow">Our story</p>
+    <p class="mt-4 font-display text-3xl font-bold leading-tight text-red">Built slowly, one project at a time.</p>
+  </div>
+  <div class="article max-w-2xl" data-reveal>{{ . }}</div>
+</section>
+{{ end }}
+
+{{/* Figures: a ruled spec sheet on stone, not the dark counter band used on the home page. */}}
+<section class="bg-stone">
+  <dl class="wrap section grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-4">
+    {{ range .Params.facts }}
+      <div class="border-t-2 border-red pt-5" data-reveal>
+        <dt class="text-xs font-semibold uppercase tracking-[0.18em] text-ink/65">{{ .label }}</dt>
+        <dd class="mt-4 font-display text-6xl font-bold leading-none text-ink md:text-7xl">{{ .value }}</dd>
+      </div>
+    {{ end }}
+  </dl>
+</section>
+
+{{/* Founder: a round portrait beside the bio, on a blush ground. */}}
+{{ with $f }}
+<section class="bg-blush">
+  <div class="wrap section grid items-center gap-12 md:grid-cols-[auto_1fr] md:gap-20">
+    <figure class="mx-auto w-56 sm:w-64 md:mx-0" data-reveal>
+      <div class="aspect-square overflow-hidden rounded-full ring-[14px] ring-paper shadow-[0_30px_60px_-30px_rgb(192_24_118/.55)]">
+        {{ partial "image.html" (dict "page" $p "src" .image "alt" .image_alt "sizes" "(min-width: 768px) 16rem, 14rem" "class" "h-full w-full object-cover") }}
+      </div>
+      <figcaption class="mt-5 text-center text-sm font-semibold text-ink/70 md:text-left">{{ .name }}</figcaption>
+    </figure>
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow">The founder</p>
+      <h2 class="h-lg mt-4">{{ .name }}</h2>
+      <div class="prose-flow mt-8 text-ink/75">{{ .bio | markdownify }}</div>
+      <ul class="mt-10 grid gap-x-8 gap-y-0 sm:grid-cols-2">
+        {{ range .specialities }}
+          <li class="flex items-center gap-3 border-b border-ink/15 py-3 text-sm font-medium"><span class="size-1.5 shrink-0 rounded-full bg-magenta" aria-hidden="true"></span>{{ .name }}</li>
+        {{ end }}
+      </ul>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{/* Principles: numbered rows with a compass mark in the background. */}}
+<section class="deco-wrap">
+  <span class="deco -right-16 top-8" aria-hidden="true">{{ partial "icon.html" "compass-tool" }}</span>
+  <div class="wrap section grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+    <div class="lg:sticky lg:top-28 lg:self-start" data-reveal>
+      <p class="eyebrow">How we think</p>
+      <h2 class="h-lg mt-4">Three working habits</h2>
+      <p class="mt-6 max-w-sm leading-relaxed text-ink/70">These habits apply whatever the size of the job, from a single room to a whole campus.</p>
+    </div>
+    <ol class="border-y border-ink/15">
+      {{ range $i, $pr := .Params.principles }}
+        <li class="grid grid-cols-[3.5rem_1fr] gap-4 border-b border-ink/15 py-9 last:border-b-0 md:grid-cols-[6rem_1fr] md:gap-6" data-reveal>
+          <span class="font-display text-5xl font-bold leading-none text-magenta md:text-6xl" aria-hidden="true">{{ index $romans $i }}</span>
+          <div>
+            <h3 class="h-md">{{ $pr.title }}</h3>
+            <p class="mt-3 leading-relaxed text-ink/70">{{ $pr.text }}</p>
+          </div>
+        </li>
+      {{ end }}
+    </ol>
+  </div>
+</section>
+
+{{/* Visit and connect: address and contact details from the studio data, plus the social links. */}}
+<section class="bg-stone">
+  <div class="wrap section grid gap-14 lg:grid-cols-2">
+    <div data-reveal>
+      <p class="eyebrow">Visit the studio</p>
+      <h2 class="h-lg mt-4">Come and talk</h2>
+      <ul class="mt-10 space-y-5 text-lg">
+        <li class="flex gap-4">{{ partial "icon.html" "map-pin" }}<address class="whitespace-pre-line not-italic">{{ $s.address }}</address></li>
+        {{ range $s.phones }}<li class="flex gap-4">{{ partial "icon.html" "phone" }}<a class="hover:text-magenta" href="tel:{{ replace . " " "" | safeURL }}">{{ . }}</a></li>{{ end }}
+        <li class="flex gap-4">{{ partial "icon.html" "envelope-simple" }}<a class="hover:text-magenta" href="mailto:{{ $s.email }}">{{ $s.email }}</a></li>
+      </ul>
+      <a class="link mt-8 text-magenta" href="https://www.google.com/maps/search/?api=1&query={{ printf "Caffe Arch, %s" (replace $s.address "\n" " ") | urlquery }}" target="_blank" rel="noopener">Open in Maps {{ partial "icon.html" "arrow-up-right" }}</a>
+    </div>
+    <div class="flex flex-col justify-between gap-12" data-reveal>
+      <div>
+        <p class="eyebrow">Connect</p>
+        <h3 class="h-md mt-4">Follow the studio</h3>
+        <div class="mt-6 text-ink">{{ partial "social.html" $p }}</div>
+      </div>
+      <div class="border-t border-ink/15 pt-10">
+        <p class="max-w-sm leading-relaxed text-ink/70">Tell us about the space, where it is, and what you have in mind. We reply on WhatsApp or by email.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a class="btn btn-red" href="https://wa.me/{{ $s.whatsapp }}" target="_blank" rel="noopener">WhatsApp us {{ partial "icon.html" "arrow-up-right" }}</a>
+          <a class="btn btn-line" href="#contact">Send an enquiry</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 {{ end }}

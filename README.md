@@ -32,8 +32,10 @@ Open `/admin/` on the live site.
 Homepage images are temporary crops from a screenshot: replace them with originals.
 
 ## Home and About
-The About page is built from the Home page content (introduction, numbers, founder, approach, process, spaces),
-so edit it once under Pages > Home page. Pages > About adds an optional extra paragraph.
+The About page has its own content and layout (`layouts/about/page.html`). It shares only the
+contact and social data with the rest of the site. Edit it under Pages > About: headline, introduction,
+story, figures, sectors, working habits, founder and SEO. Its founder and figures are separate from the
+Home page, so changing one does not change the other.
 
 The hero is an original vector illustration (`content/home/hero-drawing.svg`), not a photo of a real project.
 To use a studio render or photo instead, upload one at least 2400 px wide under Pages > Home page > Hero.
