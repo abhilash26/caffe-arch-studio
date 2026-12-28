@@ -1,4 +1,4 @@
-baseURL = "https://example.com/"
+baseURL = "https://caffearchstudio.netlify.app/"
 locale = "en"
 title = "Caffe Arch"
 enableRobotsTXT = true

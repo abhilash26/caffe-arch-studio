@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: YOUR-USER/caffearch
+  repo: abhilash26/caffe-arch-studio
   branch: main
 media_folder: static/uploads
 public_folder: /uploads
@@ -353,10 +353,69 @@ collections:
     - name: title
       label: Title
       widget: string
+    - name: eyebrow
+      label: Small label above the headline
+      widget: string
+    - name: headline
+      label: Headline
+      widget: string
+    - name: lede
+      label: Introduction (one paragraph, under the headline)
+      widget: text
     - name: body
-      label: Extra text (optional, the rest of this page comes from the Home page)
+      label: Our story (short paragraphs, under the figures)
       widget: markdown
       required: false
+    - name: facts
+      label: Figures
+      widget: list
+      fields:
+      - name: value
+        label: Number
+        widget: string
+      - name: label
+        label: Label
+        widget: string
+    - name: sectors
+      label: Sectors served
+      widget: list
+      fields:
+      - name: name
+        label: Sector
+        widget: string
+    - name: principles
+      label: Working habits (three)
+      widget: list
+      fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+    - name: founder
+      label: Founder
+      widget: object
+      fields:
+      - name: name
+        label: Name
+        widget: string
+      - name: image
+        label: Portrait (at least 800 px square, for a crisp print)
+        widget: image
+      - name: image_alt
+        label: Portrait description
+        widget: string
+      - name: bio
+        label: Bio (two short paragraphs)
+        widget: markdown
+      - name: specialities
+        label: Specialities
+        widget: list
+        fields:
+        - name: name
+          label: Speciality
+          widget: string
     - *seo
   - name: projects_page
     label: Projects listing page
