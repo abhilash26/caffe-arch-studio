@@ -1,0 +1,30 @@
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+{{- range .Pages }}
+  {{- $page := . }}
+  {{- $seo := .Params.seo | default dict }}
+  {{- $elsewhere := and $seo.canonical (ne $seo.canonical .Permalink) }}
+  {{- if and .Permalink (not (or .Sitemap.Disable $seo.noindex $seo.sitemap_exclude $elsewhere)) }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if $seo.lastmod }}
+    <lastmod>{{ (time.AsTime $seo.lastmod).Format "2006-01-02" }}</lastmod>
+    {{- else if not .Lastmod.IsZero }}
+    <lastmod>{{ .Lastmod.Format "2006-01-02" }}</lastmod>
+    {{- end }}
+    {{- if in (slice "blog" "projects") .Section }}{{ if .IsPage }}
+      {{- $images := slice }}
+      {{- with .Params.cover }}{{ $images = $images | append . }}{{ end }}
+      {{- with .Params.gallery }}{{ $images = $images | append . }}{{ end }}
+      {{- with .Params.drawings }}{{ $images = $images | append . }}{{ end }}
+      {{- range uniq $images }}
+        {{- with $page.Resources.Get . }}
+          {{- /* same file the page itself shows */}}
+    <image:image><image:loc>{{ (.Resize (printf "%dx webp" (math.Min .Width 2400 | int))).Permalink }}</image:loc></image:image>
+        {{- end }}
+      {{- end }}
+    {{- end }}{{ end }}
+  </url>
+  {{- end }}
+{{- end }}
+</urlset>

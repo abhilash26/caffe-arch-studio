@@ -1,0 +1,13 @@
+{{- $cfg := hugo.Data.seo | default dict -}}
+User-agent: *
+{{- if or $cfg.block_indexing (not hugo.IsProduction) }}
+Disallow: /
+{{- else }}
+{{- range $cfg.robots_disallow }}
+Disallow: {{ . }}
+{{- else }}
+Allow: /
+{{- end }}
+
+Sitemap: {{ "sitemap.xml" | absURL }}
+{{- end }}

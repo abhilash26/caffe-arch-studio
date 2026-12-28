@@ -5,5 +5,6 @@
       <h3 class="h-md">{{ .Title }}</h3>
       <p class="mt-1 text-sm text-ink/65">{{ delimit (.Params.categories | default slice) ", " }}</p>
     </div>
+    <span class="card-arrow" aria-hidden="true">{{ partial "icon.html" "arrow-up-right" }}</span>
   </div>
 </a>

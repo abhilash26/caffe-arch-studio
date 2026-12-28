@@ -49,8 +49,19 @@
   .btn, .btn-fill { position: relative; isolation: isolate; overflow: hidden; }
   .btn::before, .btn-fill::before { content: ""; position: absolute; z-index: -1; left: var(--bx, 50%); top: var(--by, 50%); width: 250%; aspect-ratio: 1; border-radius: 50%; background: var(--fill, var(--color-ink)); translate: -50% -50%; scale: 0; pointer-events: none; }
   .btn:hover::before, .btn-fill:hover::before, .btn:focus-visible::before, .btn-fill:focus-visible::before { scale: 1; }
+  .btn { min-height: 2.75rem; }
   .link { @apply inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline; }
-  .field { @apply w-full border-0 border-b border-muted bg-transparent py-3 placeholder:text-muted focus:border-paper focus:outline-none focus-visible:border-red; }
+  .field-group { @apply flex flex-col gap-1.5 text-sm font-medium text-paper/80; }
+  .field-group small { @apply text-xs font-normal text-muted; }
+  .field { @apply w-full rounded-md border border-muted/40 bg-paper/5 px-3.5 py-3 text-base font-normal text-paper transition-colors hover:border-muted focus:border-red focus:bg-paper/10; }
+  .field:focus-visible { outline: 2px solid var(--color-red); outline-offset: 1px; }
+  .chip { @apply inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/20 px-5 text-sm font-semibold transition-colors hover:text-paper; }
+  .chip[aria-current] { @apply border-ink bg-ink text-paper; }
+  .chip-count { @apply text-xs font-medium opacity-60; }
+  .pager { @apply flex flex-col gap-1 rounded-lg border border-ink/15 p-5 transition-colors hover:border-magenta; }
+  .pager-label { @apply flex items-center gap-1 text-xs font-semibold uppercase tracking-widest text-magenta; }
+  .card-arrow { @apply flex size-10 shrink-0 items-center justify-center rounded-full border border-ink/20 transition-colors group-hover:border-red group-hover:bg-red group-hover:text-ink; }
+  .skip-link { @apply fixed left-3 top-3 z-50 -translate-y-24 rounded-full bg-red px-5 py-3 text-sm font-semibold text-ink opacity-0 focus:translate-y-0 focus:opacity-100; }
   .zoom { @apply overflow-hidden rounded-lg bg-stone; }
   .zoom img { @apply transition-transform duration-700 ease-out group-hover:scale-105; }
 }
@@ -170,6 +181,9 @@ body > header.is-scrolled { box-shadow: 0 10px 30px -12px rgb(0 2 1 / .55); }
 @keyframes zoom-in { from { opacity: 0; scale: .95; } }
 @keyframes parallax { to { translate: 0 18%; } }
 
+.drift + .wrap { text-shadow: 0 2px 24px rgb(0 2 1 / .55); }
+.drift + .wrap .btn { text-shadow: none; }
+
 /* One vertical rhythm for every page */
 :root { --space: clamp(4rem, 8vw, 6.5rem); }
 
@@ -256,6 +270,7 @@ body > header.is-scrolled { box-shadow: 0 10px 30px -12px rgb(0 2 1 / .55); }
   header details[open] nav a:nth-child(2) { animation-delay: .07s; }
   header details[open] nav a:nth-child(3) { animation-delay: .14s; }
   header details[open] nav a:nth-child(4) { animation-delay: .21s; }
+  header details[open] nav a:nth-child(5) { animation-delay: .28s; }
 
   .btn::before, .btn-fill::before { transition: scale .5s cubic-bezier(.2,.7,.2,1); }
   .btn, .btn-fill { transition: color .3s, border-color .3s; }
@@ -281,7 +296,7 @@ body > header.is-scrolled { box-shadow: 0 10px 30px -12px rgb(0 2 1 / .55); }
   .js h2.showcase-title::after { margin-inline: auto; transform-origin: center; }
 }
 @keyframes slide-in { from { opacity: 0; translate: -1.5rem 0; } }
-@keyframes heading-in { from { clip-path: inset(0 100% 0 0); translate: -1.5rem 0; } to { clip-path: inset(0 0 0 0); translate: 0 0; } }
+@keyframes heading-in { from { clip-path: inset(-15% 100% -15% -12%); translate: -1.5rem 0; } to { clip-path: inset(-15% -12% -15% -12%); translate: 0 0; } }
 
 /* Each network keeps its own colour on hover */
 .social-facebook { --glow: #1877f2; }
@@ -311,3 +326,40 @@ footer .social-x:hover, footer .social-x:focus-visible { color: var(--color-pape
 
 /* WhatsApp buttons with a label: dark text stays readable on the green */
 .brand-btn:hover, .brand-btn:focus-visible { color: var(--color-ink); border-color: var(--glow); }
+
+/* Section titles lean slowly into italic under the pointer */
+:is(h1, h2):is(.h-xl, .h-lg, .h-sm) { width: fit-content; max-width: 100%; }
+.text-center :is(h1, h2):is(.h-xl, .h-lg, .h-sm) { margin-inline: auto; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* :not(#_) lifts this above the scroll-reveal transitions */
+  :is(h1, h2):is(.h-xl, .h-lg, .h-sm):not(#_) { transition: transform .9s cubic-bezier(.4,0,.2,1), opacity .7s ease, translate .7s ease; }
+  :is(h1, h2):is(.h-xl, .h-lg, .h-sm):hover { transform: skewX(-10deg); }
+}
+
+/* Testimonial cards pop up under the pointer */
+.quote-card { position: relative; overflow: hidden; border-radius: 1rem; border: 1px solid rgb(146 147 145 / .3); background: var(--color-paper); padding: 2rem; box-shadow: 0 10px 30px -22px rgb(0 2 1 / .4); }
+.quote-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: linear-gradient(90deg, var(--color-magenta), var(--color-red-bright)); transform: scaleX(.18); transform-origin: left; transition: transform .45s ease; }
+.quote-card:hover { border-color: var(--color-magenta); }
+.quote-card:hover::before { transform: scaleX(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .js figure.quote-card[data-reveal][data-card].is-visible { transition: opacity .5s ease, translate .8s cubic-bezier(.34,1.56,.64,1), scale .8s cubic-bezier(.34,1.56,.64,1), transform .45s cubic-bezier(.34,1.9,.64,1), box-shadow .35s ease, border-color .35s; }
+  figure.quote-card[data-card]:hover { z-index: 1; transform: translateY(-14px) scale(1.06); box-shadow: 0 40px 60px -28px rgb(192 24 118 / .55); }
+}
+
+/* Our approach: the full text set as part of the layout */
+.approach-text { line-height: 1.75; color: rgb(0 2 1 / .75); border-left: 1px solid rgb(146 147 145 / .4); padding-left: 1.5rem; }
+.approach-text > * + * { margin-top: 1.25em; }
+.approach-text > p:first-child { font-size: 1.35rem; line-height: 1.55; color: var(--color-ink); }
+.approach-text p:has(> em:only-child) { margin-top: 2em; font-size: .8rem; font-weight: 700; letter-spacing: .2em; color: var(--color-magenta); }
+.approach-text em { font-style: normal; }
+.plan { border-radius: 1rem; border: 1px solid rgb(146 147 145 / .3); padding: 1.25rem; background-color: var(--color-paper); background-image: linear-gradient(rgb(146 147 145 / .13) 1px, transparent 1px), linear-gradient(90deg, rgb(146 147 145 / .13) 1px, transparent 1px); background-size: 1.5rem 1.5rem; box-shadow: 0 30px 60px -40px rgb(192 24 118 / .5); }
+.plan svg, .hero-art svg.art, .zoom svg.art { display: block; width: 100%; height: auto; }
+.hero-art svg.art { max-height: calc(100svh - 9rem); }
+.hero-art h1 { font-size: clamp(3.25rem, 6.2vw, 5.75rem); }
+
+/* Numbers */
+.figure { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .figures [data-reveal] > span { transition: scale .7s .3s cubic-bezier(.34,2,.64,1), rotate .7s .3s ease; scale: 0; rotate: -30deg; }
+  .js .figures [data-reveal].is-visible > span { scale: 1; rotate: 0deg; }
+}

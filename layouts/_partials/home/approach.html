@@ -1,0 +1,23 @@
+{{- /* Shared by Home and About. Context: the home page */ -}}
+{{ $p := . }}
+{{ with .Params.approach }}
+<section class="deco-wrap">
+  <div class="wrap section">
+    <div data-reveal>
+      <p class="eyebrow">Our approach</p>
+      <h2 class="h-lg mt-4">{{ .heading }}</h2>
+      {{/* skip the lead sentence when the full text already says it */}}
+      {{ if not (in (lower .more) (lower (strings.TrimSuffix "." .lead))) }}<p class="mt-6 max-w-3xl text-2xl leading-snug md:text-3xl">{{ .lead }}</p>{{ end }}
+    </div>
+    <div class="mt-12 grid items-start gap-12 lg:grid-cols-[1.1fr_1fr]">
+      <figure class="plan lg:sticky lg:top-28" data-reveal>{{ (resources.Get "icons/floor-plan.svg").Content | safeHTML }}</figure>
+      <div class="approach-text" data-reveal>{{ .more | $p.RenderString (dict "display" "block") }}</div>
+    </div>
+    <ul class="mt-14 grid gap-4 md:grid-cols-3">
+      {{ range .pillars }}
+        <li class="rounded-lg bg-stone p-8" data-reveal><span class="text-3xl text-magenta">{{ partial "icon.html" .icon }}</span><h3 class="h-md mt-6">{{ .title }}</h3><p class="mt-3 text-ink/70">{{ .text }}</p></li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}

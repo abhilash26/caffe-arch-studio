@@ -1,0 +1,3 @@
+{{- /* (dict "page" . "src" "x.jpg") : an image from this page, else from the home bundle (where Pages uploads go) */ -}}
+{{- $r := or (.page.Resources.Get .src) (site.Home.Resources.Get .src) -}}
+{{- return $r -}}

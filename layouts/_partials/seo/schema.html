@@ -1,0 +1,31 @@
+{{- /* Structured data (JSON-LD), built from content and the studio contact details */ -}}
+{{- $p := .page -}}
+{{- $s := hugo.Data.studio -}}
+{{- $orgID := printf "%s#studio" site.Home.Permalink -}}
+{{- $graph := slice -}}
+{{- if $p.IsHome -}}
+  {{- $same := slice -}}
+  {{- range $s.social -}}{{- if hasPrefix .url "http" -}}{{- $same = $same | append .url -}}{{- end -}}{{- end -}}
+  {{- $org := dict "@type" "ProfessionalService" "@id" $orgID "name" (printf "%s Design Studio" site.Title) "url" site.Home.Permalink "logo" ("images/logo.png" | absURL) "email" $s.email "address" (replaceRE `\s*\n\s*` " " $s.address) "description" .desc -}}
+  {{- with $s.phones -}}{{- $org = merge $org (dict "telephone" (index . 0)) -}}{{- end -}}
+  {{- with .image -}}{{- $org = merge $org (dict "image" .) -}}{{- end -}}
+  {{- with $same -}}{{- $org = merge $org (dict "sameAs" .) -}}{{- end -}}
+  {{- $graph = $graph | append $org -}}
+{{- else if and $p.IsPage (in (slice "blog" "projects") $p.Section) -}}
+  {{- $item := dict "@type" (cond (eq $p.Section "blog") "BlogPosting" "CreativeWork") "headline" $p.Title "name" $p.Title "url" .url "description" .desc "publisher" (dict "@type" "Organization" "name" (printf "%s Design Studio" site.Title) "@id" $orgID) -}}
+  {{- with .image -}}{{- $item = merge $item (dict "image" .) -}}{{- end -}}
+  {{- if not $p.Date.IsZero -}}{{- $item = merge $item (dict "datePublished" ($p.Date.Format "2006-01-02")) -}}{{- end -}}
+  {{- with $p.Params.author -}}{{- $item = merge $item (dict "author" (dict "@type" "Person" "name" .)) -}}{{- end -}}
+  {{- $graph = $graph | append $item -}}
+{{- end -}}
+{{- if not $p.IsHome -}}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" site.Home.Permalink) -}}
+  {{- range $p.Ancestors.Reverse -}}
+    {{- if not .IsHome -}}{{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" .Title "item" .Permalink) -}}{{- end -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" $p.Title "item" $p.Permalink) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $crumbs) -}}
+{{- end -}}
+{{- with $graph -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" . | jsonify | safeJS }}</script>
+{{- end -}}

@@ -4,3 +4,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Preview and branch builds tell search engines to stay away
+[context.deploy-preview]
+  command = "npm run build -- --environment staging"
+
+[context.branch-deploy]
+  command = "npm run build -- --environment staging"

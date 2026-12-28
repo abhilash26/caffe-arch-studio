@@ -1,0 +1,5 @@
+block_indexing: false
+image: /images/share.jpg
+robots_disallow:
+- /admin/
+description: Caffe Arch Design Studio is an architecture and interior design consultancy in Lucknow, founded in 2014.

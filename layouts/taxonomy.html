@@ -1,6 +1,6 @@
 {{ define "main" }}
 <div class="wrap section">
-  <h1 class="h-xl">{{ .Title }}</h1>
-  <ul class="mt-10 space-y-3">{{ range .Pages }}<li><a class="link" href="{{ .RelPermalink }}">{{ .Title }} {{ partial "icon.html" "arrow-right" }}</a></li>{{ end }}</ul>
+  <h1 class="h-xl rise">{{ .Title }}</h1>
+  <ul class="mt-10 flex flex-wrap gap-2">{{ range .Data.Terms.Alphabetical }}<li><a class="chip btn-fill" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span class="chip-count">{{ .Count }}</span></a></li>{{ end }}</ul>
 </div>
 {{ end }}

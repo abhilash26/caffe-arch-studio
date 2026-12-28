@@ -1,4 +1,4 @@
-{{ $links := slice (dict "name" "Projects" "url" "/projects/") (dict "name" "Blog" "url" "/blog/") (dict "name" "About us" "url" "/about/") }}
+{{ $links := slice (dict "name" "Home" "url" "/") (dict "name" "Projects" "url" "/projects/") (dict "name" "Blog" "url" "/blog/") (dict "name" "About us" "url" "/about/") }}
 <header class="sticky top-0 z-40 border-b border-paper/10 bg-ink/90 text-paper backdrop-blur">
   <div class="wrap flex h-18 items-center justify-between">
     <a href="{{ "/" | relURL }}" class="flex items-center gap-3 font-semibold tracking-tight">
@@ -6,15 +6,15 @@
     </a>
     <nav class="nav-rail hidden md:flex" aria-label="Main" data-rail>
       <span class="nav-pill" aria-hidden="true"></span>
-      {{ range $links }}<a href="{{ .url | relURL }}" {{ if hasPrefix $.RelPermalink (.url | relURL) }}aria-current="page"{{ end }}>{{ .name }}</a>{{ end }}
+      {{ range $links }}<a href="{{ .url | relURL }}" {{ if cond (eq .url "/") $.IsHome (hasPrefix $.RelPermalink (.url | relURL)) }}aria-current="page"{{ end }}>{{ .name }}</a>{{ end }}
     </nav>
     <a class="btn btn-red hidden py-2 md:inline-flex" href="{{ "/#contact" | relURL }}">Start a project {{ partial "icon.html" "arrow-right" }}</a>
-    <details class="group md:hidden">
+    <details class="group md:hidden" data-menu>
       <summary class="cursor-pointer list-none p-2 text-xl [&::-webkit-details-marker]:hidden" aria-label="Menu">
         <span class="group-open:hidden">{{ partial "icon.html" "list" }}</span><span class="hidden group-open:inline">{{ partial "icon.html" "x" }}</span>
       </summary>
       <nav class="absolute inset-x-0 top-full flex flex-col gap-5 bg-ink px-5 py-6 text-lg" aria-label="Main">
-        {{ range $links }}<a class="aria-[current=page]:text-red" href="{{ .url | relURL }}" {{ if hasPrefix $.RelPermalink (.url | relURL) }}aria-current="page"{{ end }}>{{ .name }}</a>{{ end }}
+        {{ range $links }}<a class="aria-[current=page]:text-red" href="{{ .url | relURL }}" {{ if cond (eq .url "/") $.IsHome (hasPrefix $.RelPermalink (.url | relURL)) }}aria-current="page"{{ end }}>{{ .name }}</a>{{ end }}
         <a class="btn btn-red" href="{{ "/#contact" | relURL }}">Start a project {{ partial "icon.html" "arrow-right" }}</a>
       </nav>
     </details>

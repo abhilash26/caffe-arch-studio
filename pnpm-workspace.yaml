@@ -1,3 +1,10 @@
+# Hugo can only run a Tailwind CLI that is a real Node script, not pnpm's default shell wrapper
+nodeLinker: hoisted
+
+# Let these packages run their install scripts (pnpm 11, then pnpm 10)
+allowBuilds:
+  '@parcel/watcher': true
+  hugo-extended: true
 onlyBuiltDependencies:
   - '@parcel/watcher'
   - hugo-extended

@@ -3,6 +3,7 @@ locale = "en"
 title = "Caffe Arch"
 enableRobotsTXT = true
 
+# sitemap.xml and robots.txt come from layouts/sitemap.xml and layouts/robots.txt
 [taxonomies]
   category = "categories"
   tag = "tags"

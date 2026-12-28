@@ -1,0 +1,58 @@
+<svg viewBox="30 5 570 500" class="plan-art" role="img" aria-label="Illustrative floor plan" stroke-linecap="square">
+<style>
+.plan-art path{stroke-dasharray:1 1}
+@media (prefers-reduced-motion:no-preference){
+.js .plan-art path{animation:pl-draw 1.1s var(--t) ease both}
+.js .plan:not(.is-visible) .plan-art path{animation-play-state:paused}
+}
+@keyframes pl-draw{from{stroke-dashoffset:1;fill-opacity:0;stroke-opacity:0}5%{stroke-opacity:1}to{stroke-dashoffset:0}}
+</style>
+<path d="M60 60h270v210h-270z" pathLength="1" fill="#fbf0f5" stroke="none" stroke-width="0" style="--t:1.6s"/>
+<path d="M60 270h190v170h-190z" pathLength="1" fill="#f4f3f1" stroke="none" stroke-width="0" style="--t:1.8s"/>
+<path d="M60 60H540V440H330M250 440H60V60" pathLength="1" fill="none" stroke="#000201" stroke-width="11" style="--t:0.0s"/>
+<path d="M330 60V190M330 250V440" pathLength="1" fill="none" stroke="#000201" stroke-width="7" style="--t:0.4s"/>
+<path d="M60 270H180M240 270H330" pathLength="1" fill="none" stroke="#000201" stroke-width="7" style="--t:0.6s"/>
+<path d="M250 270V440" pathLength="1" fill="none" stroke="#000201" stroke-width="7" style="--t:0.65s"/>
+<path d="M330 300H420M480 300H540" pathLength="1" fill="none" stroke="#000201" stroke-width="7" style="--t:0.7s"/>
+<path d="M120 60H250" pathLength="1" fill="none" stroke="#fffefe" stroke-width="7" style="--t:0.9s"/>
+<path d="M120 60H250" pathLength="1" fill="none" stroke="#c01876" stroke-width="2" style="--t:1.0s"/>
+<path d="M390 60H490" pathLength="1" fill="none" stroke="#fffefe" stroke-width="7" style="--t:0.9s"/>
+<path d="M390 60H490" pathLength="1" fill="none" stroke="#c01876" stroke-width="2" style="--t:1.0s"/>
+<path d="M540 120V230" pathLength="1" fill="none" stroke="#fffefe" stroke-width="7" style="--t:0.9s"/>
+<path d="M540 120V230" pathLength="1" fill="none" stroke="#c01876" stroke-width="2" style="--t:1.0s"/>
+<path d="M60 330V400" pathLength="1" fill="none" stroke="#fffefe" stroke-width="7" style="--t:0.9s"/>
+<path d="M60 330V400" pathLength="1" fill="none" stroke="#c01876" stroke-width="2" style="--t:1.0s"/>
+<path d="M330 190H390M390 190A60 60 0 0 1 330 250" pathLength="1" fill="none" stroke="#ed3f3f" stroke-width="1.6" style="--t:1.1s"/>
+<path d="M180 270V330M180 330A60 60 0 0 0 240 270" pathLength="1" fill="none" stroke="#ed3f3f" stroke-width="1.6" style="--t:1.1s"/>
+<path d="M420 300V360M420 360A60 60 0 0 0 480 300" pathLength="1" fill="none" stroke="#ed3f3f" stroke-width="1.6" style="--t:1.1s"/>
+<path d="M250 440V360M250 360A80 80 0 0 1 330 440" pathLength="1" fill="none" stroke="#ed3f3f" stroke-width="1.6" style="--t:1.1s"/>
+<path d="M85 90h150v48h-150z" pathLength="1" fill="none" stroke="#000201" stroke-width="1.6" style="--t:1.3s"/>
+<path d="M85 90h150v14h-150z" pathLength="1" fill="none" stroke="#000201" stroke-width="1.6" style="--t:1.35s"/>
+<path d="M85 138h44v66h-44z" pathLength="1" fill="none" stroke="#000201" stroke-width="1.6" style="--t:1.4s"/>
+<path d="M150 160h80v50h-80z" pathLength="1" fill="none" stroke="#000201" stroke-width="1.6" style="--t:1.5s"/>
+<path d="M267 100a18 18 0 1 0 36 0a18 18 0 1 0 -36 0" pathLength="1" fill="none" stroke="#c01876" stroke-width="1.4" style="--t:1.6s"/>
+<path d="M277 100a8 8 0 1 0 16 0a8 8 0 1 0 -16 0" pathLength="1" fill="none" stroke="#c01876" stroke-width="1.4" style="--t:1.7s"/>
+<path d="M360 90h130v40h-130z" pathLength="1" fill="none" stroke="#000201" stroke-width="1.6" style="--t:1.5s"/>
+<path d="M403 160a22 22 0 1 0 44 0a22 22 0 1 0 -44 0" pathLength="1" fill="none" stroke="#000201" stroke-width="1.4" style="--t:1.6s"/>
+<path d="M505 240h22v48h-22z" pathLength="1" fill="none" stroke="#000201" stroke-width="1.6" style="--t:1.7s"/>
+<path d="M456 235a14 14 0 1 0 28 0a14 14 0 1 0 -28 0" pathLength="1" fill="none" stroke="#000201" stroke-width="1.4" style="--t:1.75s"/>
+<path d="M78 305h96v118h-96z" pathLength="1" fill="none" stroke="#000201" stroke-width="1.6" style="--t:1.6s"/>
+<path d="M86 314h36v24h-36z" pathLength="1" fill="none" stroke="#000201" stroke-width="1.6" style="--t:1.7s"/>
+<path d="M130 314h36v24h-36z" pathLength="1" fill="none" stroke="#000201" stroke-width="1.6" style="--t:1.75s"/>
+<path d="M78 354H174" pathLength="1" fill="none" stroke="#000201" stroke-width="1.4" style="--t:1.8s"/>
+<path d="M78 276h26v24h-26z" pathLength="1" fill="none" stroke="#000201" stroke-width="1.6" style="--t:1.85s"/>
+<path d="M352 402h170v24h-170z" pathLength="1" fill="none" stroke="#000201" stroke-width="1.6" style="--t:1.8s"/>
+<path d="M378 414a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" pathLength="1" fill="none" stroke="#000201" stroke-width="1.4" style="--t:1.9s"/>
+<path d="M403 414a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" pathLength="1" fill="none" stroke="#000201" stroke-width="1.4" style="--t:1.95s"/>
+<path d="M470 404h36v19h-36z" pathLength="1" fill="none" stroke="#000201" stroke-width="1.6" style="--t:2.0s"/>
+<path d="M502 335a13 13 0 1 0 26 0a13 13 0 1 0 -26 0" pathLength="1" fill="none" stroke="#000201" stroke-width="1.4" style="--t:2.0s"/>
+<path d="M349 355a26 26 0 1 0 52 0a26 26 0 1 0 -52 0" pathLength="1" fill="none" stroke="#000201" stroke-width="1.4" style="--t:2.05s"/>
+<path d="M366 320a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" pathLength="1" fill="none" stroke="#000201" stroke-width="1.4" style="--t:2.1s"/>
+<path d="M366 388a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" pathLength="1" fill="none" stroke="#000201" stroke-width="1.4" style="--t:2.1s"/>
+<path d="M332 355a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" pathLength="1" fill="none" stroke="#000201" stroke-width="1.4" style="--t:2.1s"/>
+<path d="M399 355a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" pathLength="1" fill="none" stroke="#000201" stroke-width="1.4" style="--t:2.1s"/>
+<path d="M60 28H540M60 18V38M330 18V38M540 18V38" pathLength="1" fill="none" stroke="#929391" stroke-width="1.3" style="--t:2.2s"/>
+<path d="M572 60V440M562 60H582M562 300H582M562 440H582" pathLength="1" fill="none" stroke="#929391" stroke-width="1.3" style="--t:2.3s"/>
+<path d="M544 478a16 16 0 1 0 32 0a16 16 0 1 0 -32 0" pathLength="1" fill="none" stroke="#000201" stroke-width="1.4" style="--t:2.4s"/>
+<path d="M560 494V458M552 468L560 456L568 468" pathLength="1" fill="none" stroke="#c01876" stroke-width="2" style="--t:2.5s"/>
+</svg>

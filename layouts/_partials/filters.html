@@ -1,0 +1,9 @@
+{{- /* Project category filter, shared by the Projects page and each category page */ -}}
+{{- $here := .RelPermalink -}}
+{{- $all := site.GetPage "/projects" -}}
+<nav class="mt-10 flex flex-wrap gap-2" aria-label="Filter projects by category">
+  <a class="chip btn-fill" href="{{ $all.RelPermalink }}" {{ if eq $here $all.RelPermalink }}aria-current="page"{{ end }}>All <span class="chip-count">{{ len $all.RegularPages }}</span></a>
+  {{ range site.Taxonomies.categories.Alphabetical }}
+    <a class="chip btn-fill" href="{{ .Page.RelPermalink }}" {{ if eq $here .Page.RelPermalink }}aria-current="page"{{ end }}>{{ .Page.Title }} <span class="chip-count">{{ .Count }}</span></a>
+  {{ end }}
+</nav>

@@ -1,0 +1,21 @@
+{{- /* Shared by Home and About. Context: the home page */ -}}
+{{ $p := . }}
+{{ with .Params.founder }}
+<section class="founder relative isolate overflow-hidden bg-stone">
+  <div class="wrap section grid items-center gap-14 md:grid-cols-[2fr_3fr]">
+  <div class="founder-frame" data-reveal>
+    <div class="group zoom founder-photo">
+    {{ partial "image.html" (dict "page" $p "src" .image "alt" .name "sizes" "(min-width: 768px) 40vw, 100vw" "class" "aspect-[4/5] w-full object-cover") }}
+    </div>
+  </div>
+  <div data-reveal>
+    <p class="eyebrow">Founder</p>
+    <h2 class="h-lg founder-name mt-4">{{ .name }}</h2>
+    <div class="prose-flow mt-6 text-ink/70">{{ .bio | $p.RenderString (dict "display" "block") }}</div>
+    <p class="founder-note mt-6 py-4 pl-6 pr-4 font-medium">{{ .specialities }}</p>
+    <div class="founder-social mt-8">{{ partial "social.html" $p }}</div>
+  </div>
+  </div>
+</section>
+{{ end }}
+

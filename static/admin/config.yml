@@ -48,10 +48,6 @@ collections:
     widget: image
     multiple: true
     required: false
-  - name: description
-    label: SEO description
-    widget: text
-    required: false
   - name: client
     label: Client
     widget: string
@@ -105,6 +101,76 @@ collections:
   - name: body
     label: Text
     widget: markdown
+  - &seo
+    name: seo
+    label: SEO Meta
+    widget: object
+    collapsed: true
+    hint: Search engine and social sharing settings. Every field is optional; blank fields are filled in automatically.
+    fields:
+    - name: title
+      label: SEO title
+      widget: string
+      required: false
+      maxlength: 70
+      hint: Browser tab and search result headline, used exactly as typed. Aim for 50 to 60 characters. Blank = page title and site name.
+    - name: description
+      label: SEO description
+      widget: text
+      required: false
+      maxlength: 200
+      hint: The text under the headline in search results. Aim for 120 to 160 characters.
+    - name: keywords
+      label: Keywords
+      widget: list
+      required: false
+      hint: Separate with commas. Google ignores these; some other search tools read them.
+    - name: image
+      label: Social share image
+      widget: image
+      required: false
+      hint: Shown on WhatsApp, Facebook, LinkedIn and X. Cropped to 1200 x 630. Blank = cover image.
+    - name: image_alt
+      label: Social image description
+      widget: string
+      required: false
+    - name: social_title
+      label: Social title
+      widget: string
+      required: false
+      hint: Blank = SEO title.
+    - name: social_description
+      label: Social description
+      widget: text
+      required: false
+      hint: Blank = SEO description.
+    - name: canonical
+      label: Canonical URL
+      widget: string
+      required: false
+      pattern: ['^(https?://.+)?$', 'Enter a full address starting with https://']
+      hint: Only if this content was first published at another address. The page then leaves the sitemap.
+    - name: lastmod
+      label: Last updated
+      widget: datetime
+      required: false
+      default: ''
+      hint: Sent to search engines in the sitemap. Blank = publish date.
+    - name: noindex
+      label: Hide from search engines (noindex)
+      widget: boolean
+      required: false
+      default: false
+    - name: nofollow
+      label: Do not follow links on this page (nofollow)
+      widget: boolean
+      required: false
+      default: false
+    - name: sitemap_exclude
+      label: Leave out of sitemap.xml
+      widget: boolean
+      required: false
+      default: false
 - name: blog
   label: Blog posts
   label_singular: Post
@@ -128,10 +194,6 @@ collections:
     label: Cover image
     widget: image
     required: false
-  - name: description
-    label: SEO description
-    widget: text
-    required: false
   - name: author
     label: Author
     widget: string
@@ -148,6 +210,7 @@ collections:
   - name: body
     label: Text
     widget: markdown
+  - *seo
 - name: pages
   label: Pages
   files:
@@ -160,9 +223,6 @@ collections:
     - name: title
       label: Page title
       widget: string
-    - name: description
-      label: SEO description
-      widget: text
     - name: hero
       label: Hero
       widget: object
@@ -170,6 +230,7 @@ collections:
       - name: image
         label: Image
         widget: image
+        hint: A wide photo or render, at least 2400 px wide, fills the hero. An SVG drawing is shown beside the headline instead.
       - name: alt
         label: Image description
         widget: string
@@ -282,6 +343,7 @@ collections:
       - name: name
         label: Name
         widget: string
+    - *seo
   - name: about
     label: About
     file: content/about/index.md
@@ -292,8 +354,52 @@ collections:
       label: Title
       widget: string
     - name: body
+      label: Extra text (optional, the rest of this page comes from the Home page)
+      widget: markdown
+      required: false
+    - *seo
+  - name: projects_page
+    label: Projects listing page
+    file: content/projects/_index.md
+    media_folder: ''
+    public_folder: ''
+    fields:
+    - name: title
+      label: Title
+      widget: string
+    - name: body
+      label: Introduction (shown under the title)
+      widget: markdown
+      required: false
+    - *seo
+  - name: blog_page
+    label: Blog listing page
+    file: content/blog/_index.md
+    media_folder: ''
+    public_folder: ''
+    fields:
+    - name: title
+      label: Title
+      widget: string
+    - name: body
+      label: Introduction (shown under the title)
+      widget: markdown
+      required: false
+    - *seo
+  - name: privacy
+    label: Privacy Policy
+    file: content/privacy.md
+    media_folder: home
+    public_folder: home
+    fields:
+    - name: title
+      label: Title
+      widget: string
+    - name: body
       label: Text
       widget: markdown
+      required: false
+    - *seo
   - name: studio
     label: Contact and social links
     file: data/studio.yaml
@@ -326,3 +432,35 @@ collections:
     - name: disclaimer
       label: Footer disclaimer
       widget: text
+  - name: seo_settings
+    label: SEO settings (whole site)
+    file: data/seo.yaml
+    fields:
+    - name: block_indexing
+      label: Block all search engines
+      widget: boolean
+      required: false
+      default: false
+      hint: Turns robots.txt into "Disallow everything". Keep off on the live site.
+    - name: robots_disallow
+      label: Paths robots should not crawl
+      widget: list
+      required: false
+      hint: One path per item, starting with /. To hide a single page from search results, use its SEO Meta instead.
+    - name: description
+      label: Default SEO description
+      widget: text
+      required: false
+      maxlength: 200
+    - name: image
+      label: Default social share image
+      widget: image
+      required: false
+    - name: google_verification
+      label: Google Search Console verification code
+      widget: string
+      required: false
+    - name: bing_verification
+      label: Bing Webmaster verification code
+      widget: string
+      required: false

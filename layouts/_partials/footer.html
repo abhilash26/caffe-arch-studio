@@ -12,14 +12,14 @@
       </ul>
       </div>
       <form action="https://wa.me/{{ $s.whatsapp }}" method="get" target="_blank" data-whatsapp="{{ $s.whatsapp }}" class="grid content-start gap-x-6 gap-y-4 sm:grid-cols-2">
-      <input class="field" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
-      <input class="field" name="email" type="email" placeholder="Email address (optional)" aria-label="Email address (optional)" autocomplete="email">
-      <input class="field" name="phone" type="tel" placeholder="Phone number" aria-label="Phone number" autocomplete="tel">
-      <input class="field" name="subject" placeholder="Subject" aria-label="Subject">
-      <textarea class="field sm:col-span-2" name="text" rows="3" placeholder="Message" aria-label="Message" required></textarea>
+      <label class="field-group"><span>Your name</span><input class="field" name="name" autocomplete="name" required></label>
+      <label class="field-group"><span>Email <small>(optional)</small></span><input class="field" name="email" type="email" autocomplete="email" inputmode="email"></label>
+      <label class="field-group"><span>Phone number <small>(optional)</small></span><input class="field" name="phone" type="tel" autocomplete="tel"></label>
+      <label class="field-group"><span>Subject <small>(optional)</small></span><input class="field" name="subject"></label>
+      <label class="field-group sm:col-span-2"><span>Message</span><textarea class="field" name="text" rows="4" required></textarea></label>
       <label class="mt-2 flex items-start gap-3 text-sm text-paper/75 sm:col-span-2"><input type="checkbox" required class="mt-1 accent-red"><span>I am bound by the terms and I accept the <a class="underline" href="{{ "privacy/" | relURL }}">Privacy Policy</a>.</span></label>
       <div class="mt-4 sm:col-span-2">
-        <button class="btn btn-line brand-btn brand-whatsapp">{{ partial "icon.html" "whatsapp-logo" }} Send on WhatsApp</button>
+        <button type="submit" class="btn btn-red">Send on WhatsApp</button>
       </div>
     </form>
     </div>

@@ -14,21 +14,30 @@ document.querySelectorAll('[data-reveal]').forEach((el) => reveal.observe(el));
 
 // Count the figures up the first time they are seen
 const counter = new IntersectionObserver((entries) => {
-  entries.filter((e) => e.isIntersecting).forEach(({ target }) => {
+  entries.filter((e) => e.isIntersecting).forEach(({ target }, order) => {
     counter.unobserve(target);
-    const [, number, suffix] = target.textContent.trim().match(/^([\d.]+)(.*)$/) ?? [];
-    if (!number || (!suffix && number > 1900)) return; // years stay as written
+    const [, number, suffix] = target.dataset.value.match(/^([\d.]+)(.*)$/);
     const decimals = (number.split('.')[1] ?? '').length;
-    const start = performance.now();
+    const from = !suffix && number > 1900 ? number - 40 : 0; // years run up from 40 before
+    const start = performance.now() + order * 150;
     const tick = (now) => {
-      const t = Math.min(1, (now - start) / 1400);
-      target.textContent = (number * (1 - (1 - t) ** 3)).toFixed(decimals) + suffix;
+      const t = Math.max(0, Math.min(1, (now - start) / 2200));
+      const value = from + (number - from) * (1 - (1 - t) ** 3);
+      target.textContent = value.toFixed(decimals) + suffix;
       if (t < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   });
 }, { threshold: 0.6 });
-if (motionOk) document.querySelectorAll('dd.figure').forEach((el) => counter.observe(el));
+if (motionOk) document.querySelectorAll('dd.figure').forEach((el) => {
+  const value = el.textContent.trim();
+  const match = value.match(/^([\d.]+)(.*)$/);
+  if (!match) return;
+  el.dataset.value = value;
+  const [, number, suffix] = match;
+  el.textContent = (!suffix && number > 1900 ? number - 40 : (0).toFixed((number.split('.')[1] ?? '').length)) + suffix;
+  counter.observe(el);
+});
 
 const header = document.querySelector('body > header');
 const shade = () => header.classList.toggle('is-scrolled', window.scrollY > 10);
@@ -45,8 +54,18 @@ window.addEventListener('resize', onScroll);
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-document.querySelectorAll('header details a').forEach((a) =>
-  a.addEventListener('click', () => a.closest('details').removeAttribute('open')));
+// Mobile menu closes on a link, a tap outside, or Escape
+const menu = document.querySelector('[data-menu]');
+if (menu) {
+  document.addEventListener('click', (e) => {
+    if (!menu.contains(e.target) || e.target.closest('a')) menu.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  });
+}
 
 // The contact form opens WhatsApp with the enquiry already written
 const whatsapp = document.querySelector('[data-whatsapp]');

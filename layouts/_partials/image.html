@@ -1,5 +1,6 @@
 {{/* Usage: partial "image.html" (dict "page" . "src" "photo.jpg" "alt" "..." "class" "...") */}}
 {{ with .page.Resources.Get .src }}
+  {{ if eq .MediaType.SubType "svg" }}<img src="{{ .RelPermalink }}" alt="{{ $.alt }}" class="{{ $.class }}">{{ else }}
   {{ $img := . }}
   {{ $set := slice }}
   {{ range slice 480 800 1200 1800 }}
@@ -14,4 +15,5 @@
        sizes="{{ $.sizes | default "100vw" }}"
        width="{{ $full.Width }}" height="{{ $full.Height }}"
        alt="{{ $.alt }}" class="{{ $.class }}" loading="{{ $.loading | default "lazy" }}">
+  {{ end }}
 {{ end }}
