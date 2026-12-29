@@ -1,5 +1,9 @@
-<a href="{{ .RelPermalink }}" class="group block" data-reveal data-card>
-  {{ with .Params.cover }}<div class="zoom">{{ partial "image.html" (dict "page" $ "src" . "alt" "" "sizes" "(min-width: 768px) 33vw, 100vw" "class" "aspect-[4/5] w-full object-cover") }}</div>{{ else }}<div class="flex aspect-[4/5] items-center justify-center rounded-lg bg-stone text-sm text-ink/60"><span class="flex flex-col items-center gap-2"><span class="text-4xl text-muted">{{ partial "icon.html" "blueprint" }}</span>Image to come</span></div>{{ end }}
-  <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-magenta">{{ .Params.label }}</p>
-  <h3 class="h-md mt-2 group-hover:underline underline-offset-4">{{ .Title }}</h3>
+<a href="{{ .RelPermalink }}" class="hover-lift group flex flex-col overflow-hidden rounded-xl border border-ink/10 bg-paper">
+  {{ $p := . }}
+  {{ with .Params.cover }}<div class="overflow-hidden">{{ partial "image.html" (dict "page" $p "src" . "alt" "" "sizes" "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" "class" "aspect-[4/3] w-full object-cover") }}</div>{{ else }}<div class="flex aspect-[4/3] items-center justify-center bg-stone text-sm text-ink/60"><span class="flex flex-col items-center gap-2"><span class="text-4xl text-muted">{{ partial "icon.html" "blueprint" }}</span>Image to come</span></div>{{ end }}
+  <div class="flex flex-1 flex-col gap-3 p-6">
+    {{ with .Params.label }}<p class="text-xs font-semibold uppercase tracking-[0.15em] text-ink">{{ . }}</p>{{ end }}
+    <h3 class="h-md text-lg">{{ .Title }}</h3>
+    <span class="link mt-auto pt-3 text-red">Read article {{ partial "icon.html" "arrow-right" }}</span>
+  </div>
 </a>

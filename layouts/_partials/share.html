@@ -8,6 +8,6 @@
     (dict "n" "X" "i" "x-logo" "h" (printf "https://twitter.com/intent/tweet?url=%s&text=%s" $u $t)) }}
     <a href="{{ .h | safeURL }}" target="_blank" rel="noopener" aria-label="Share on {{ .n }}" class="btn-fill brand brand-{{ .n | urlize }} flex size-11 items-center justify-center rounded-full border border-ink/25 transition-colors">{{ partial "icon.html" .i }}</a>
   {{ end }}
-  <button type="button" data-copy="{{ .Permalink }}" aria-label="Copy link" class="btn-fill flex size-11 items-center justify-center rounded-full border border-ink/25 transition-colors hover:text-paper [--fill:var(--color-magenta)]">{{ partial "icon.html" "link" }}</button>
+  <button type="button" data-copy="{{ .Permalink }}" aria-label="Copy link" class="btn-fill flex size-11 items-center justify-center rounded-full border border-ink/25 transition-colors hover:text-paper [--fill:var(--color-ink)]">{{ partial "icon.html" "link" }}</button>
   <span class="text-sm text-ink/70" role="status" data-copied></span>
 </div>

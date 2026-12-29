@@ -3,7 +3,7 @@
 <article>
   <header class="wrap section-t">
     {{ with .GetTerms "categories" }}<p class="eyebrow flex-wrap">{{ range $i, $t := . }}{{ if $i }} · {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.Title }}</a>{{ end }}</p>{{ end }}
-    <h1 class="h-xl rise mt-4">{{ .Title }}</h1>
+    <h1 class="h-xl mt-4">{{ .Title }}</h1>
   </header>
   {{ with .Params.cover }}<div class="wrap mt-10">{{ partial "image.html" (dict "page" $p "src" . "alt" $p.Title "class" "max-h-[80vh] w-full rounded-lg object-cover" "loading" "eager") }}</div>{{ end }}
 
@@ -15,11 +15,20 @@
         {{ end }}
       </dl>
       {{ with hugo.Data.studio.whatsapp }}
-        <a class="btn mt-6 w-full bg-red text-ink brand-btn brand-whatsapp" target="_blank" rel="noopener" href="https://wa.me/{{ . }}?text={{ printf "Hello, I would like to discuss a project like %s: %s" $p.Title $p.Permalink | urlquery }}">{{ partial "icon.html" "whatsapp-logo" }} Ask about a similar project</a>
+        <a class="btn mt-6 w-full btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/{{ . }}?text={{ printf "Hello, I would like to discuss a project like %s: %s" $p.Title $p.Permalink | urlquery }}">{{ partial "icon.html" "whatsapp-logo" }} Ask about a similar project</a>
       {{ end }}
     </aside>
     <div>
-      <div class="article">{{ .Content }}</div>
+      {{ $parts := split (printf "%s" .Content) "</p>" }}
+      {{ if gt (len $parts) 2 }}
+        <div class="article">{{ index $parts 0 | printf "%s</p>" | safeHTML }}</div>
+        <details class="read-more mt-6">
+          <summary class="link cursor-pointer text-ink"></summary>
+          <div class="article mt-6">{{ delimit (after 1 $parts) "</p>" | safeHTML }}</div>
+        </details>
+      {{ else }}
+        <div class="article">{{ .Content }}</div>
+      {{ end }}
       {{ with .GetTerms "tags" }}<ul class="mt-8 flex flex-wrap gap-2">{{ range . }}<li><a class="rounded-full bg-stone px-4 py-1.5 text-sm" href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>{{ end }}
       <div class="mt-10">{{ partial "share.html" . }}</div>
     </div>
@@ -38,7 +47,7 @@
         <div class="absolute inset-0 [clip-path:inset(0_calc(100%-var(--pos))_0_0)]">{{ partial "image.html" (dict "page" $p "src" .Params.before "alt" "Before" "class" "h-full w-full object-cover") }}</div>
         <span class="pointer-events-none absolute inset-y-0 left-[var(--pos)] w-0.5 bg-paper"></span>
         <span class="absolute left-3 top-3 rounded-full bg-ink px-3 py-1 text-xs text-paper">Before</span><span class="absolute right-3 top-3 rounded-full bg-ink px-3 py-1 text-xs text-paper">After</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Reveal before or after" class="absolute inset-x-0 bottom-4 mx-auto w-2/3 accent-magenta">
+        <input type="range" min="0" max="100" value="50" aria-label="Reveal before or after" class="absolute inset-x-0 bottom-4 mx-auto w-2/3 accent-ink">
       </div>
     </section>
   {{ end }}
@@ -57,12 +66,12 @@
   {{ end }}
 
   {{ with .Params.quote }}
-    <figure class="bg-ink section text-center text-paper"><div class="wrap"><span class="inline-block text-5xl text-red">{{ partial "icon.html" "quotes" }}</span><blockquote class="mx-auto mt-6 max-w-3xl text-2xl md:text-3xl">{{ . }}</blockquote><figcaption class="mt-6 text-sm text-muted">{{ $p.Params.quote_name }}</figcaption></div></figure>
+    <figure class="bg-stone section text-center"><div class="wrap"><span class="inline-block text-5xl text-red">{{ partial "icon.html" "quotes" }}</span><blockquote class="mx-auto mt-6 max-w-3xl text-2xl md:text-3xl">{{ . }}</blockquote><figcaption class="mt-6 text-sm text-muted">{{ $p.Params.quote_name }}</figcaption></div></figure>
   {{ end }}
 
   {{ $related := first 2 (where (where site.RegularPages "Section" "projects") "RelPermalink" "ne" .RelPermalink) }}
   {{ with .Params.categories }}{{ with first 2 (where (where (where site.RegularPages "Section" "projects") "RelPermalink" "ne" $p.RelPermalink) "Params.categories" "intersect" .) }}{{ $related = . }}{{ end }}{{ end }}
-  <section class="wrap section"><h2 class="h-lg mb-12">More projects</h2><div class="grid gap-x-6 gap-y-12 md:grid-cols-2">{{ range $related }}{{ partial "card.html" . }}{{ end }}</div></section>
+  <section class="wrap section"><h2 class="h-lg mb-12">More projects</h2><div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{{ range $related }}{{ partial "project-card.html" . }}{{ end }}</div></section>
 </article>
 {{ partial "pager.html" . }}
 <dialog data-lightbox class="m-auto max-h-[95vh] max-w-[95vw] bg-transparent backdrop:bg-ink/90">

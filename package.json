@@ -4,8 +4,7 @@
   "description": "",
   "scripts": {
     "dev": "hugo server",
-    "build": "hugo --gc --minify",
-    "import": "node scripts/import-wordpress.mjs"
+    "build": "hugo --gc --minify"
   },
   "keywords": [],
   "author": "",
@@ -13,8 +12,6 @@
   "devDependencies": {
     "@tailwindcss/cli": "4.3.5",
     "hugo-extended": "0.172.2",
-    "tailwindcss": "4.3.5",
-    "turndown": "7.2.5",
-    "yaml": "2.9.1"
+    "tailwindcss": "4.3.5"
   }
 }

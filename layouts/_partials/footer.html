@@ -3,7 +3,7 @@
   <div class="wrap section">
     <div id="contact" class="grid gap-12 border-b border-paper/15 pb-14 lg:grid-cols-[1fr_1.3fr]">
       <div>
-        <h2 class="h-lg">Let's create together</h2>
+        <p class="text-4xl font-semibold leading-tight">{{ site.Title }} Design Studio<span class="mt-2 block text-lg font-medium uppercase"><span class="text-magenta">Inspired</span> | <span class="text-red">Creative</span> | <span class="text-muted">Functional</span></span></p>
         <p class="mt-6 max-w-sm text-paper/70">Tell us about your space, its location and what you have in mind.</p>
         <ul class="mt-10 space-y-4 text-paper/80">
         <li class="flex gap-3">{{ partial "icon.html" "map-pin" }}<address class="whitespace-pre-line not-italic">{{ $s.address }}</address></li>
@@ -19,12 +19,12 @@
       <label class="field-group sm:col-span-2"><span>Message</span><textarea class="field" name="text" rows="4" required></textarea></label>
       <label class="mt-2 flex items-start gap-3 text-sm text-paper/75 sm:col-span-2"><input type="checkbox" required class="mt-1 accent-red"><span>I am bound by the terms and I accept the <a class="underline" href="{{ "privacy/" | relURL }}">Privacy Policy</a>.</span></label>
       <div class="mt-4 sm:col-span-2">
-        <button type="submit" class="btn btn-red">Send on WhatsApp</button>
+        <button type="submit" class="btn btn-whatsapp">Send on WhatsApp</button>
       </div>
     </form>
     </div>
     <div class="flex flex-wrap items-center justify-between gap-6 pt-10">
-      <p class="font-semibold">{{ site.Title }} Design Studio<span class="mt-1 block text-sm font-medium uppercase"><span class="text-magenta">Inspired</span> | <span class="text-red">Creative</span> | <span class="text-muted">Functional</span></span></p>
+      <h2 class="text-2xl font-bold leading-tight text-red">Let's create together</h2>
       {{ partial "social.html" . }}
     </div>
     <p class="mt-10 text-xs text-muted">© {{ now.Year }} {{ site.Title }} Design Studio. All rights reserved.</p>

@@ -1,5 +1,5 @@
 {{ $all := where site.RegularPages "Section" .Section }}
 <nav class="wrap grid gap-3 border-t border-ink/15 py-8 sm:grid-cols-2" aria-label="Previous and next">
-  {{ with $all.Next . }}<a class="pager group" href="{{ .RelPermalink }}" rel="prev"><span class="pager-label">{{ partial "icon.html" "caret-left" }}Previous</span><span class="font-semibold">{{ .Title }}</span></a>{{ end }}
-  {{ with $all.Prev . }}<a class="pager group items-end text-right sm:col-start-2" href="{{ .RelPermalink }}" rel="next"><span class="pager-label">Next{{ partial "icon.html" "caret-right" }}</span><span class="font-semibold">{{ .Title }}</span></a>{{ end }}
+  {{ with $all.Next . }}<a class="pager hover-lift group" href="{{ .RelPermalink }}" rel="prev"><span class="pager-label">{{ partial "icon.html" "caret-left" }}Previous</span><span class="font-semibold">{{ .Title }}</span></a>{{ end }}
+  {{ with $all.Prev . }}<a class="pager hover-lift group items-end text-right sm:col-start-2" href="{{ .RelPermalink }}" rel="next"><span class="pager-label">Next{{ partial "icon.html" "caret-right" }}</span><span class="font-semibold">{{ .Title }}</span></a>{{ end }}
 </nav>

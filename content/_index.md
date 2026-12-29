@@ -5,11 +5,10 @@ seo:
   image_alt: Illustration of a modern house by Caffe Arch Design Studio
   description: Caffe Arch Design Studio is an architecture and interior design consultancy in Lucknow, founded in 2014.
 hero:
-  image: home/hero-drawing.svg
-  alt: Architectural drawing of a modern house that sketches itself and then lights up
+  image: home/hero.jpg
+  alt: Architecture and interior design by Caffe Arch Design Studio
 years: 14
-headline: Functional architecture and renovation
-tagline: Designing Spaces. Delivering Experiences.
+headline: Designing Spaces. Delivering Experiences
 intro: '**Caffe Arch Design Studio** is a multidisciplinary architecture and interior design consultancy dedicated to creating timeless, functional, and innovative spaces that reflect the aspirations of every client. Since its inception in 2014, the studio has been committed to delivering thoughtful design solutions that seamlessly balance aesthetics, functionality, sustainability, and commercial viability.
 
 

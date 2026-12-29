@@ -1,10 +1,9 @@
 {{ define "main" }}
 {{ $p := . }}
-<div class="fixed inset-x-0 top-18 z-20 h-1" aria-hidden="true"><div class="h-full w-0 bg-magenta" data-progress></div></div>
-<article data-article>
+<article>
   <header class="mx-auto max-w-3xl px-5 section-t text-center">
     {{ with .Params.label }}<p class="eyebrow justify-center">{{ . }}</p>{{ end }}
-    <h1 class="h-lg rise mt-6">{{ .Title }}</h1>
+    <h1 class="h-lg mt-6">{{ .Title }}</h1>
     <p class="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-ink/65">
       {{ with .Params.author }}<span>By {{ . }}</span>{{ end }}
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
@@ -24,7 +23,7 @@
     {{ end }}
   </div>
   <section class="wrap section-b"><h2 class="h-lg mb-12">Keep reading</h2>
-    <div class="grid gap-x-6 gap-y-12 md:grid-cols-3">{{ range first 3 (where (where site.RegularPages "Section" "blog") "RelPermalink" "ne" .RelPermalink) }}{{ partial "post-card.html" . }}{{ end }}</div>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{{ range first 3 (where (where site.RegularPages "Section" "blog") "RelPermalink" "ne" .RelPermalink) }}{{ partial "post-card.html" . }}{{ end }}</div>
   </section>
 </article>
 {{ partial "pager.html" . }}

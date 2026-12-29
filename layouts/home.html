@@ -1,129 +1,71 @@
 {{ define "main" }}
 {{ $p := . }}
 
-{{ $art := false }}
-{{ with .Resources.Get .Params.hero.image }}{{ if eq .MediaType.SubType "svg" }}{{ $art = . }}{{ end }}{{ end }}
-{{ if $art }}
-<section class="hero-art relative isolate flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden bg-ink text-paper">
-  <div class="wrap grid items-center gap-8 py-12 lg:grid-cols-[1fr_1.25fr]">
-    <div class="order-2 lg:order-1">
-      <p class="rise text-xs font-semibold uppercase tracking-[0.2em]">{{ .Params.tagline }}</p>
-      <h1 class="h-xl rise mt-5 !text-paper [animation-delay:.15s]">{{ .Params.headline }}</h1>
-      <div class="rise mt-9 flex flex-wrap gap-3 [animation-delay:.3s]">
-        <a class="btn btn-red" href="{{ "projects/" | relURL }}">View projects</a>
-        <a class="btn btn-line" href="#contact">Get in touch</a>
-      </div>
-    </div>
-    <div class="order-1 lg:order-2" aria-label="{{ .Params.hero.alt }}" role="img">{{ $art.Content | safeHTML }}</div>
-  </div>
-</section>
-{{ else }}
 <section class="relative isolate flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden bg-ink text-paper">
-  <div class="drift absolute inset-0 -z-10">
-    {{ partial "image.html" (dict "page" $p "src" .Params.hero.image "alt" .Params.hero.alt "class" "h-full w-full object-cover" "loading" "eager") }}
-    <div class="absolute inset-0 bg-linear-to-t from-ink via-ink/55 to-ink/10"></div>
-  </div>
-  <div class="wrap pb-16 pt-32 md:pb-24">
-    <p class="rise text-xs font-semibold uppercase tracking-[0.2em]">{{ .Params.tagline }}</p>
-    <h1 class="h-xl rise mt-5 max-w-4xl !text-paper [animation-delay:.15s]">{{ .Params.headline }}</h1>
-    <div class="rise mt-9 flex flex-wrap gap-3 [animation-delay:.3s]">
+  <div class="absolute inset-0 -z-10">{{ partial "image.html" (dict "page" $p "src" .Params.hero.image "alt" .Params.hero.alt "class" "h-full w-full object-cover" "loading" "eager") }}</div>
+  <div class="hero-shade absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="wrap w-full pb-16 pt-40 md:pb-24">
+    <h1 class="h-xl mt-5 max-w-4xl !text-paper">{{ .Params.headline }}</h1>
+    <div class="mt-9 flex flex-wrap gap-3">
       <a class="btn btn-red" href="{{ "projects/" | relURL }}">View projects</a>
-      <a class="btn btn-line" href="#contact">Get in touch</a>
+      <a class="btn-light" href="#contact">Get in touch</a>
     </div>
   </div>
 </section>
-{{ end }}
 
-<section class="deco-wrap">
-  <span class="deco -left-16 bottom-0" aria-hidden="true">{{ partial "icon.html" "compass-tool" }}</span>
-  <div class="wrap section grid gap-12 lg:grid-cols-[1fr_1.3fr]">
-    <div class="self-start lg:sticky lg:top-28">
-      <div data-reveal>
-        <p class="eyebrow">The studio</p>
-        <h2 class="h-lg mt-4">{{ .Params.years }} years of trusted experience.</h2>
-        <a class="link mt-8" href="{{ "about/" | relURL }}">About us {{ partial "icon.html" "arrow-right" }}</a>
-      </div>
+<section class="wrap section">
+  <div class="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+    <div>
+      <p class="eyebrow">The studio</p>
+      <h2 class="h-lg mt-4">{{ .Params.years }} years of trusted experience.</h2>
+      <a class="link mt-8" href="{{ "about/" | relURL }}">About us {{ partial "icon.html" "arrow-right" }}</a>
     </div>
     {{ $paras := split .Params.intro "\n\n" }}
-    <div>
-      <div class="lead" data-reveal>{{ index $paras 0 | .RenderString }}</div>
-      {{ $heads := slice (dict "t" "Our philosophy" "i" "leaf") (dict "t" "What we offer" "i" "buildings") (dict "t" "How we work" "i" "handshake") }}
-      <div class="mt-8 space-y-3">
-        {{ range $i, $text := after 1 $paras }}
-          {{ $h := index $heads (mod $i 3) }}
-          <details class="fold accordion group" name="studio" {{ if eq $i 0 }}open{{ end }} data-reveal>
-            <summary><span class="fold-icon">{{ partial "icon.html" $h.i }}</span><span class="h-md flex-1">{{ $h.t }}</span><span class="transition-transform group-open:rotate-90">{{ partial "icon.html" "caret-right" }}</span></summary>
-            <div class="fold-body">{{ $text | $p.RenderString }}</div>
-          </details>
-        {{ end }}
-      </div>
-    </div>
+    <div class="lead">{{ index $paras 0 | .RenderString }}</div>
+  </div>
+  {{ $heads := slice (dict "t" "Our philosophy" "i" "leaf") (dict "t" "What we offer" "i" "buildings") (dict "t" "How we work" "i" "handshake") }}
+  <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {{ range $i, $text := after 1 $paras }}
+      {{ $h := index $heads (mod $i 3) }}
+      <article class="rounded-xl bg-stone p-8">
+        <span class="fold-icon">{{ partial "icon.html" $h.i }}</span>
+        <h3 class="h-md mt-6">{{ $h.t }}</h3>
+        <div class="mt-3 leading-relaxed text-ink/70">{{ $text | $.RenderString }}</div>
+      </article>
+    {{ end }}
   </div>
 </section>
-
-{{ partial "home/stats.html" . }}
 
 {{ partial "home/founder.html" . }}
 
 {{ partial "home/spaces.html" . }}
 
-<div class="deco-wrap bg-blush">
- <span class="deco -right-12 top-6" aria-hidden="true">{{ partial "icon.html" "pencil-ruler" }}</span>
+<div class="deco-wrap bg-stone">
 {{ partial "home/process.html" . }}
-<section class="wrap section-b" aria-label="Services">
-  <ul class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-    {{ range $i, $s := .Params.services }}
-      {{ $low := modBool $i 2 }}
-      <li class="group relative flex aspect-square items-center justify-end overflow-hidden rounded-lg bg-stone" data-reveal data-card>
-        {{ partial "image.html" (dict "page" $p "src" $s.image "alt" "" "sizes" "(min-width: 1024px) 25vw, 50vw" "class" "absolute inset-0 h-full w-full object-cover opacity-85 grayscale transition duration-500 group-hover:scale-105 group-hover:opacity-100 group-hover:grayscale-0") }}
-        <span class="absolute -inset-x-[8%] aspect-square rounded-full bg-red/85 {{ if $low }}-bottom-[64%]{{ else }}-top-[64%]{{ end }}" aria-hidden="true"></span>
-        <span class="absolute left-3 font-display text-5xl font-bold sm:text-6xl {{ if $low }}bottom-2 text-paper{{ else }}top-2 text-paper{{ end }}" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
-        <h3 class="relative mr-3 max-w-[85%] rounded-sm border-r-4 border-ink bg-paper/85 py-1 pl-2 pr-2 text-right text-xs font-extrabold uppercase leading-tight sm:mr-4 sm:text-base">{{ $s.title }}</h3>
-      </li>
-    {{ end }}
-  </ul>
-</section>
 </div>
 
 {{ partial "home/approach.html" . }}
 
-<section class="showcase on-dark relative isolate overflow-hidden bg-ink text-paper">
+<section class="bg-stone">
   <div class="wrap section">
-    <div class="mb-12 text-center" data-reveal>
-      <p class="eyebrow justify-center">Selected work</p>
-      <h2 class="h-xl showcase-title mt-4">Recent projects</h2>
+    <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
+      <div><p class="eyebrow">Selected work</p><h2 class="h-xl mt-4">Our projects</h2></div>
+      <a class="link" href="{{ "projects/" | relURL }}">All projects {{ partial "icon.html" "arrow-right" }}</a>
     </div>
-    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:auto-rows-[17rem]">
-      {{ range $i, $pr := first 6 (where site.RegularPages "Section" "projects") }}
-        <li class="{{ if eq $i 0 }}sm:col-span-2 lg:row-span-2{{ end }}" data-reveal data-card>
-          <a href="{{ $pr.RelPermalink }}" class="tile group" data-tilt>
-            <span class="tile-inner">
-              {{ partial "image.html" (dict "page" $pr "src" $pr.Params.cover "alt" $pr.Title "sizes" (cond (eq $i 0) "(min-width: 1024px) 66vw, 100vw" "(min-width: 1024px) 33vw, 100vw") "class" "tile-img") }}
-              <span class="tile-shade"></span>
-              <span class="tile-number" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
-              <span class="tile-text">
-                <span class="tile-tags">{{ range first 2 ($pr.Params.categories | default slice) }}<span>{{ . }}</span>{{ end }}</span>
-                <span class="flex items-end justify-between gap-4">
-                  <h3 class="{{ if eq $i 0 }}text-2xl md:text-3xl{{ else }}text-lg{{ end }} font-semibold leading-tight">{{ $pr.Title }}</h3>
-                </span>
-              </span>
-            </span>
-          </a>
-        </li>
-      {{ end }}
-    </ul>
-    <p class="mt-12 text-center" data-reveal><a class="btn btn-red btn-glow" href="{{ "projects/" | relURL }}">Explore all projects</a></p>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {{ range first 6 (where site.RegularPages "Section" "projects") }}{{ partial "project-card.html" . }}{{ end }}
+    </div>
   </div>
 </section>
 
 {{ with .Params.testimonials }}
 <section class="bg-stone">
   <div class="wrap section">
-    <p class="eyebrow" data-reveal>Testimonials</p>
-    <h2 class="h-lg mt-4 mb-12" data-reveal>What clients say</h2>
+    <p class="eyebrow">Testimonials</p>
+    <h2 class="h-lg mt-4 mb-12">What clients say</h2>
     <div class="grid gap-5 md:grid-cols-3">
       {{ range . }}
-        <figure class="quote-card" data-reveal data-card>
+        <figure class="quote-card">
           <span class="text-4xl text-red">{{ partial "icon.html" "quotes" }}</span>
           <blockquote class="lead mt-4">{{ .quote }}</blockquote>
           <figcaption class="mt-6 text-sm font-semibold">{{ .name }}</figcaption>
@@ -134,14 +76,13 @@
 </section>
 {{ end }}
 
-<div class="deco-wrap bg-blush">
- <span class="deco -right-16 bottom-0" aria-hidden="true">{{ partial "icon.html" "lamp" }}</span>
+<div class="deco-wrap bg-stone">
 <section class="wrap section">
-  <div class="mb-12 flex flex-wrap items-end justify-between gap-6" data-reveal>
+  <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
     <div><p class="eyebrow">Journal</p><h2 class="h-lg mt-4">Ideas and notes</h2></div>
     <a class="link" href="{{ "blog/" | relURL }}">All posts {{ partial "icon.html" "arrow-right" }}</a>
   </div>
-  <div class="grid gap-x-6 gap-y-12 md:grid-cols-3">
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
     {{ range first 3 (where site.RegularPages "Section" "blog") }}{{ partial "post-card.html" . }}{{ end }}
   </div>
 </section>

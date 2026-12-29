@@ -41,7 +41,7 @@ The hero is an original vector illustration (`content/home/hero-drawing.svg`), n
 To use a studio render or photo instead, upload one at least 2400 px wide under Pages > Home page > Hero.
 If you change the hero, also replace the share images (`content/home/share.jpg`, `static/images/share.jpg`).
 
-Animations are switched off for visitors whose device asks for reduced motion.
+The site has no animation. Links and buttons change colour on hover and focus, and nothing else moves.
 
 ## SEO Meta
 A collapsed group at the bottom of every page, project and post. All fields are optional.
@@ -79,12 +79,6 @@ After launch, submit `https://your-domain/sitemap.xml` in Google Search Console 
 ## Contact form
 Opens WhatsApp with the enquiry filled in; the visitor presses send there. Nothing is stored or emailed.
 The number is under Contact and social links in the CMS.
-
-## Import from WordPress
-    npm run import
-Pulls posts and projects, with their images, from caffearch.com. Commit first, then review with `git diff`:
-the live site has theme placeholder text on several pages.
-The import does not bring over SEO titles or descriptions from WordPress.
 
 ## Layout samples
 `npm run dev -- -D` shows the two "Sample layout" drafts and three unfinished projects.

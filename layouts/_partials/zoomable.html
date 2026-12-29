@@ -1,6 +1,6 @@
 {{/* (dict "page" . "src" "x.jpg" "alt" "" "class" "") : image that opens in the lightbox */}}
 {{ with .page.Resources.Get .src }}
-  <button type="button" data-zoom="{{ .RelPermalink }}" aria-label="Enlarge image" class="group zoom block w-full cursor-zoom-in" data-reveal>
+  <button type="button" data-zoom="{{ .RelPermalink }}" aria-label="Enlarge image" class="group zoom block w-full cursor-zoom-in">
     {{ partial "image.html" (dict "page" $.page "src" $.src "alt" $.alt "sizes" "(min-width: 768px) 50vw, 100vw" "class" $.class) }}
   </button>
 {{ end }}

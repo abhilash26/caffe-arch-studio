@@ -1,16 +1,16 @@
 {{- /* Shared by Home and About. Context: the home page */ -}}
 {{ $p := . }}
 <section class="wrap section">
-  <div class="mb-12 flex flex-wrap items-end justify-between gap-6" data-reveal>
+  <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
     <div><p class="eyebrow">Expertise</p><h2 class="h-lg mt-4">Spaces we design</h2></div>
   </div>
   <ul class="grid grid-cols-3 gap-3 lg:grid-cols-6">
     {{ range .Params.tiles }}
       {{ $url := "projects/" | relURL }}
       {{ with site.GetPage (printf "/categories/%s" (urlize .title)) }}{{ $url = .RelPermalink }}{{ end }}
-      <li data-reveal><a href="{{ $url }}" class="group block">
+      <li><a href="{{ $url }}" class="hover-lift group block">
         <div class="zoom">{{ partial "image.html" (dict "page" $p "src" .image "alt" "" "sizes" "(min-width: 1024px) 16vw, 33vw" "class" "aspect-[3/4] w-full object-cover") }}</div>
-        <span class="mt-2 block text-xs font-semibold leading-snug group-hover:text-magenta sm:text-sm">{{ .title }}</span>
+        <span class="mt-2 block text-xs font-semibold leading-snug group-hover:text-ink sm:text-sm">{{ .title }}</span>
       </a></li>
     {{ end }}
   </ul>

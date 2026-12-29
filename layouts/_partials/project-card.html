@@ -1,0 +1,8 @@
+<a href="{{ .RelPermalink }}" class="hover-lift group flex flex-col overflow-hidden rounded-xl border border-ink/10 bg-paper">
+  <div class="overflow-hidden">{{ partial "image.html" (dict "page" . "src" .Params.cover "alt" .Title "sizes" "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" "class" "aspect-[4/3] w-full object-cover") }}</div>
+  <div class="flex flex-1 flex-col gap-3 p-6">
+    {{ with .Params.categories }}<p class="text-xs font-semibold uppercase tracking-[0.15em] text-ink">{{ delimit (first 2 .) " · " }}</p>{{ end }}
+    <h3 class="h-md text-lg">{{ .Title }}</h3>
+    <span class="link mt-auto pt-3 text-red">View project {{ partial "icon.html" "arrow-right" }}</span>
+  </div>
+</a>

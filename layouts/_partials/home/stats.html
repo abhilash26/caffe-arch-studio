@@ -1,9 +1,9 @@
 {{- /* Shared by Home and About. Context: the home page */ -}}
 {{ $p := . }}
-<section class="figures bg-ink text-paper" aria-label="The studio in numbers">
+<section class="bg-stone" aria-label="The studio in numbers">
   <dl class="wrap section grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
     {{ range .Params.stats }}
-      <div class="relative flex flex-col-reverse gap-3 border-l border-magenta pl-5" data-reveal>
+      <div class="relative flex flex-col-reverse gap-3 border-l border-magenta pl-5">
         <dt class="text-sm font-semibold">{{ .label }}</dt>
         <dd class="figure text-red">{{ .value }}</dd>
         <span class="text-3xl text-red">{{ partial "icon.html" .icon }}</span>
