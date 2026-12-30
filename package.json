@@ -6,6 +6,7 @@
     "dev": "hugo server",
     "build": "hugo --gc --minify"
   },
+  "packageManager": "pnpm@10.29.1",
   "keywords": [],
   "author": "",
   "license": "ISC",
